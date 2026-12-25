@@ -1,0 +1,10 @@
+/// Represents a domain-level error returned by repositories or data sources.
+class Failure implements Exception {
+  const Failure(this.message, {this.code});
+
+  final String message;
+  final String? code;
+
+  @override
+  String toString() => 'Failure(code: $code, message: $message)';
+}

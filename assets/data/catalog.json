@@ -1,0 +1,434 @@
+{
+  "banners": [
+    {
+      "id": "banner_001",
+      "imageUrl": "assets/images/banners/christmas_santa.jpg",
+      "categoryId": "all"
+    },
+    {
+      "id": "banner_002",
+      "imageUrl": "assets/images/banners/shoes.jpg",
+      "categoryId": "fashion"
+    },
+    {
+      "id": "banner_003",
+      "imageUrl": "assets/images/banners/electronics.jpg",
+      "categoryId": "electronics"
+    },
+    {
+      "id": "banner_004",
+      "imageUrl": "assets/images/banners/fashion.jpg",
+      "categoryId": "fashion"
+    },
+    {
+      "id": "banner_005",
+      "imageUrl": "assets/images/banners/home.jpg",
+      "categoryId": "home"
+    }
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "name": "All",
+      "icon": "apps",
+      "imageUrl": ""
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "icon": "devices",
+      "imageUrl": "assets/images/categories/electronics.jpg"
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion",
+      "icon": "checkroom",
+      "imageUrl": "assets/images/categories/fashion.jpg"
+    },
+    {
+      "id": "home",
+      "name": "Home & Living",
+      "icon": "chair",
+      "imageUrl": "assets/images/categories/home.jpg"
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "icon": "watch",
+      "imageUrl": "assets/images/categories/accessories.jpg"
+    },
+    {
+      "id": "beauty",
+      "name": "Beauty",
+      "icon": "spa",
+      "imageUrl": "assets/images/categories/beauty.jpg"
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "icon": "sports_soccer",
+      "imageUrl": "assets/images/categories/sports.jpg"
+    },
+    {
+      "id": "books",
+      "name": "Books",
+      "icon": "menu_book",
+      "imageUrl": "assets/images/categories/books.jpg"
+    },
+    {
+      "id": "groceries",
+      "name": "Groceries",
+      "icon": "local_grocery_store",
+      "imageUrl": "assets/images/categories/groceries.jpg"
+    },
+    {
+      "id": "toys",
+      "name": "Toys & Games",
+      "icon": "toys",
+      "imageUrl": "assets/images/categories/toys.jpg"
+    },
+    {
+      "id": "pets",
+      "name": "Pet Supplies",
+      "icon": "pets",
+      "imageUrl": "assets/images/categories/pets.jpg"
+    },
+    {
+      "id": "laptops",
+      "name": "Laptops",
+      "icon": "laptop_mac",
+      "imageUrl": "assets/images/categories/laptops.jpg"
+    },
+    {
+      "id": "mobiles",
+      "name": "Mobiles",
+      "icon": "smartphone",
+      "imageUrl": "assets/images/categories/mobiles.jpg"
+    },
+    {
+      "id": "audio",
+      "name": "Audio",
+      "icon": "headphones",
+      "imageUrl": "assets/images/categories/audio.jpg"
+    },
+    {
+      "id": "watches",
+      "name": "Watches",
+      "icon": "watch",
+      "imageUrl": "assets/images/categories/watches.jpg"
+    },
+    {
+      "id": "footwear",
+      "name": "Footwear",
+      "icon": "directions_run",
+      "imageUrl": "assets/images/categories/footwear.jpg"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "icon": "kitchen",
+      "imageUrl": "assets/images/categories/kitchen.jpg"
+    },
+    {
+      "id": "furniture",
+      "name": "Furniture",
+      "icon": "weekend",
+      "imageUrl": "assets/images/categories/furniture.jpg"
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "icon": "sports_esports",
+      "imageUrl": "assets/images/categories/gaming.jpg"
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "icon": "health_and_safety",
+      "imageUrl": "assets/images/categories/health.jpg"
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive",
+      "icon": "directions_car",
+      "imageUrl": "assets/images/categories/automotive.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_001",
+      "brand": "SonicPulse",
+      "sku": "TC-EL-001",
+      "title": "Wireless Noise-Cancelling Headphones",
+      "description": "Studio-grade active noise cancellation with 40-hour battery life, plush memory-foam ear cushions, and multipoint Bluetooth 5.3 connectivity.",
+      "price": 4999,
+      "originalPrice": 6999,
+      "rating": 4.8,
+      "reviewCount": 342,
+      "categoryId": "electronics",
+      "imageUrl": "assets/images/products/prod_001_1.jpg",
+      "images": [
+        "assets/images/products/prod_001_1.jpg",
+        "assets/images/products/prod_001_2.jpg",
+        "assets/images/products/prod_001_3.jpg"
+      ],
+      "inStock": true,
+      "badge": "Best Seller",
+      "warranty": "1 Year Brand Warranty",
+      "deliveryInfo": "Free Delivery by Tomorrow",
+      "returnPolicy": "7 Days Easy Replacement",
+      "highlights": [
+        "Hybrid Active Noise Cancellation up to 42dB",
+        "40 hours playback with fast USB-C charging",
+        "Multipoint Bluetooth 5.3 for dual-device pairing",
+        "Memory-foam ear cups for all-day comfort"
+      ],
+      "specifications": {
+        "Driver Size": "40mm Dynamic",
+        "Bluetooth": "v5.3 (10m range)",
+        "Battery Life": "40 Hours",
+        "Weight": "254 g",
+        "In the Box": "Headphones, USB-C Cable, Audio Cable, Pouch"
+      }
+    },
+    {
+      "id": "prod_002",
+      "brand": "KeyCraft",
+      "sku": "TC-EL-002",
+      "title": "Minimalist Mechanical Keyboard",
+      "description": "Compact 75% wireless mechanical keyboard with hot-swappable tactile switches, aluminum frame, and PBT keycaps for effortless typing.",
+      "price": 3499,
+      "originalPrice": 4499,
+      "rating": 4.7,
+      "reviewCount": 189,
+      "categoryId": "electronics",
+      "imageUrl": "assets/images/products/prod_002_1.jpg",
+      "images": [
+        "assets/images/products/prod_002_1.jpg",
+        "assets/images/products/prod_002_2.jpg",
+        "assets/images/products/prod_002_3.jpg"
+      ],
+      "inStock": true,
+      "badge": "20% Off",
+      "warranty": "1 Year Manufacturer Warranty",
+      "deliveryInfo": "Free Delivery in 2-3 days",
+      "returnPolicy": "7 Days Easy Replacement",
+      "highlights": [
+        "75% compact layout with aluminum top frame",
+        "Hot-swappable tactile mechanical switches",
+        "Tri-mode connectivity: Bluetooth, 2.4GHz & USB-C",
+        "Double-shot PBT keycaps with white backlight"
+      ],
+      "specifications": {
+        "Layout": "84 Keys (75%)",
+        "Switch Type": "Tactile Brown (Hot-Swappable)",
+        "Compatibility": "Windows, macOS, Linux, iOS, Android",
+        "Battery": "4000 mAh Rechargeable"
+      }
+    },
+    {
+      "id": "prod_003",
+      "brand": "FitPulse",
+      "sku": "TC-AC-003",
+      "title": "Smart Fitness Watch Pro",
+      "description": "AMOLED always-on display with heart-rate, SpO2, GPS tracking, and 14-day battery life in a lightweight titanium case.",
+      "price": 5999,
+      "originalPrice": null,
+      "rating": 4.6,
+      "reviewCount": 215,
+      "categoryId": "accessories",
+      "imageUrl": "assets/images/products/prod_003_1.jpg",
+      "images": [
+        "assets/images/products/prod_003_1.jpg",
+        "assets/images/products/prod_003_2.jpg",
+        "assets/images/products/prod_003_3.jpg"
+      ],
+      "inStock": true,
+      "badge": "New",
+      "warranty": "1 Year Brand Warranty",
+      "deliveryInfo": "Free Delivery by Tomorrow",
+      "returnPolicy": "7 Days Easy Replacement",
+      "highlights": [
+        "1.43-inch AMOLED Always-On HD Display",
+        "Built-in GPS, 24/7 Heart Rate & SpO2 monitoring",
+        "Up to 14 days battery on a single charge",
+        "5ATM water resistance for swimming & workouts"
+      ],
+      "specifications": {
+        "Display": "1.43\" AMOLED (466 x 466)",
+        "Case Material": "Titanium Alloy",
+        "Water Resistance": "5ATM (50m)",
+        "Sensors": "Optical HR, SpO2, Accelerometer, GPS"
+      }
+    },
+    {
+      "id": "prod_004",
+      "brand": "PureThread",
+      "sku": "TC-FA-004",
+      "title": "Organic Cotton Everyday Hoodie",
+      "description": "Heavyweight 400gsm brushed organic cotton fleece with a relaxed tailored fit and double-lined hood for year-round comfort.",
+      "price": 1499,
+      "originalPrice": 1999,
+      "rating": 4.9,
+      "reviewCount": 412,
+      "categoryId": "fashion",
+      "imageUrl": "assets/images/products/prod_004_1.jpg",
+      "images": [
+        "assets/images/products/prod_004_1.jpg",
+        "assets/images/products/prod_004_2.jpg",
+        "assets/images/products/prod_004_3.jpg"
+      ],
+      "inStock": true,
+      "badge": "Top Rated",
+      "warranty": "Quality Assured",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "10 Days Easy Return & Exchange",
+      "highlights": [
+        "100% GOTS-certified brushed organic cotton",
+        "400gsm heavyweight warmth with breathable feel",
+        "Pre-shrunk fabric with reinforced ribbed cuffs",
+        "Front kangaroo pocket with hidden phone sleeve"
+      ],
+      "specifications": {
+        "Fabric": "100% Organic Cotton Fleece (400gsm)",
+        "Fit": "Relaxed Regular Fit",
+        "Care": "Machine Wash Cold",
+        "Origin": "Made in India"
+      }
+    },
+    {
+      "id": "prod_005",
+      "brand": "StrideAir",
+      "sku": "TC-FA-005",
+      "title": "Classic Running Sneakers",
+      "description": "Breathable knit upper paired with responsive dual-density cushioning and high-traction rubber outsole for daily miles.",
+      "price": 2499,
+      "originalPrice": 3299,
+      "rating": 4.5,
+      "reviewCount": 164,
+      "categoryId": "fashion",
+      "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80"
+      ],
+      "inStock": true,
+      "badge": null,
+      "warranty": "6 Months Sole Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "10 Days Easy Return & Exchange",
+      "highlights": [
+        "Engineered breathable mesh upper",
+        "Dual-density EVA midsole for shock absorption",
+        "High-grip rubber outsole for wet & dry surfaces",
+        "Removable cushioned OrthoLite insole"
+      ],
+      "specifications": {
+        "Upper": "Breathable Knit Mesh",
+        "Sole": "EVA + High-Traction Rubber",
+        "Closure": "Lace-Up",
+        "Weight": "240 g (per shoe)"
+      }
+    },
+    {
+      "id": "prod_006",
+      "brand": "NordicHome",
+      "sku": "TC-HM-006",
+      "title": "Scandinavian Ceramic Desk Lamp",
+      "description": "Matte ceramic base with warm dimmable LED bulb and braided linen cord, designed to bring calm ambient light to any workspace.",
+      "price": 1899,
+      "originalPrice": null,
+      "rating": 4.7,
+      "reviewCount": 97,
+      "categoryId": "home",
+      "imageUrl": "assets/images/products/prod_006_1.jpg",
+      "images": [
+        "assets/images/products/prod_006_1.jpg",
+        "assets/images/products/prod_006_2.jpg",
+        "assets/images/products/prod_006_3.jpg"
+      ],
+      "inStock": true,
+      "badge": null,
+      "warranty": "1 Year Electrical Warranty",
+      "deliveryInfo": "Free Delivery in 3-5 days",
+      "returnPolicy": "7 Days Easy Replacement",
+      "highlights": [
+        "Hand-glazed matte ceramic base",
+        "3-level touch-dimmable warm LED bulb included",
+        "Soft linen fabric shade reduces eye glare",
+        "1.8m braided fabric power cord with inline switch"
+      ],
+      "specifications": {
+        "Material": "Ceramic Base + Linen Shade",
+        "Bulb Type": "E27 Warm LED (9W Included)",
+        "Dimensions": "22 cm x 34 cm",
+        "Voltage": "220-240V AC"
+      }
+    },
+    {
+      "id": "prod_007",
+      "brand": "BrewCraft",
+      "sku": "TC-HM-007",
+      "title": "Pour-Over Glass Coffee Maker",
+      "description": "Borosilicate glass carafe with a precision stainless-steel micro-filter for clean, aromatic coffee without paper waste.",
+      "price": 1299,
+      "originalPrice": 1699,
+      "rating": 4.8,
+      "reviewCount": 276,
+      "categoryId": "home",
+      "imageUrl": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=800&q=80"
+      ],
+      "inStock": true,
+      "badge": "Popular",
+      "warranty": "6 Months Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Easy Replacement",
+      "highlights": [
+        "Heat-resistant borosilicate glass carafe (600ml)",
+        "Reusable dual-layer stainless-steel mesh filter",
+        "Cool-touch silicone collar for safe pouring",
+        "Dishwasher safe and zero paper filter waste"
+      ],
+      "specifications": {
+        "Capacity": "600 ml (4 Cups)",
+        "Material": "Borosilicate Glass + 304 Steel",
+        "Filter": "Reusable Stainless Micro-Mesh",
+        "Dishwasher Safe": "Yes"
+      }
+    },
+    {
+      "id": "prod_008",
+      "brand": "ArtisanHide",
+      "sku": "TC-AC-008",
+      "title": "Full-Grain Leather Tote Bag",
+      "description": "Handcrafted vegetable-tanned leather tote with padded 15-inch laptop sleeve, interior zip pocket, and solid brass hardware.",
+      "price": 3999,
+      "originalPrice": 4999,
+      "rating": 4.9,
+      "reviewCount": 128,
+      "categoryId": "accessories",
+      "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80"
+      ],
+      "inStock": true,
+      "badge": "Limited",
+      "warranty": "2 Years Leather Craft Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "10 Days Easy Return",
+      "highlights": [
+        "100% genuine full-grain vegetable-tanned leather",
+        "Padded compartment fits up to 15-inch laptops",
+        "Solid antique brass zippers and reinforced straps",
+        "Multiple organizer pockets for daily essentials"
+      ],
+      "specifications": {
+        "Material": "Full-Grain Cowhide Leather",
+        "Laptop Fit": "Up to 15.6 inches",
+        "Dimensions": "38 cm x 30 cm x 13 cm",
+        "Hardware": "Solid Brass"
+      }
+    }
+  ]
+}
