@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trustcart/core/responsive/responsive_layout.dart';
+import 'package:trustcart/core/widgets/shimmer_box.dart';
+import 'package:trustcart/core/widgets/skeleton_loaders.dart';
 import 'package:trustcart/features/catalog/presentation/pages/category_products_page.dart';
 import 'package:trustcart/features/catalog/presentation/providers/catalog_providers.dart';
 
@@ -43,7 +45,7 @@ class CategoriesPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Categories')),
       body: catalogAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const CategoriesGridSkeleton(),
         error: (error, _) => Center(child: Text(error.toString())),
         data: (catalog) {
           final categories =
@@ -64,8 +66,13 @@ class CategoriesPage extends ConsumerWidget {
                           ? 4
                           : 3;
 
-                  return GridView.builder(
-                    padding: EdgeInsets.all(padding),
+                  return RefreshIndicator(
+                    color: colorScheme.primary,
+                    backgroundColor: Colors.white,
+                    onRefresh: () => ref.refresh(catalogProvider.future),
+                    child: GridView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: EdgeInsets.all(padding),
                     itemCount: categories.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: columns,
@@ -110,6 +117,18 @@ class CategoriesPage extends ConsumerWidget {
                                                 fit: BoxFit.cover,
                                                 width: double.infinity,
                                                 height: double.infinity,
+                                                loadingBuilder: (
+                                                  _,
+                                                  child,
+                                                  progress,
+                                                ) {
+                                                  if (progress == null) {
+                                                    return child;
+                                                  }
+                                                  return const ShimmerBox(
+                                                    shape: BoxShape.circle,
+                                                  );
+                                                },
                                                 errorBuilder: (_, _, _) =>
                                                     _CategoryFallbackIcon(
                                                   icon: _iconForName(
@@ -147,6 +166,7 @@ class CategoriesPage extends ConsumerWidget {
                         ),
                       );
                     },
+                    ),
                   );
                 },
               ),

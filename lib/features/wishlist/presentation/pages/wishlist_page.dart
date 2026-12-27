@@ -1,3 +1,4 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trustcart/core/responsive/responsive_layout.dart';
@@ -31,34 +32,45 @@ class WishlistPage extends ConsumerWidget {
       body: wishlist.isEmpty
           ? Center(
               child: Padding(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.favorite_border_rounded,
-                      size: 72,
-                      color: Colors.grey.shade400,
+                    RepaintBoundary(
+                      child: Image.asset(
+                        'assets/images/empty_wishlist.webp',
+                        height: 250,
+                        fit: BoxFit.contain,
+                        filterQuality: FilterQuality.high,
+                      )
+                          .animate(onPlay: (c) => c.repeat(reverse: true))
+                          .moveY(
+                            begin: 0,
+                            end: -8,
+                            duration: 1400.ms,
+                            curve: Curves.easeInOutSine,
+                          ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 24),
                     Text(
                       'Your wishlist is empty',
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.4,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      'Tap the heart icon on any product to save it here.',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey.shade600,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 280),
+                      child: Text(
+                        'Tap the heart icon on any product to save your '
+                        'favorites here.',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.grey.shade600,
+                          height: 1.45,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Explore Products'),
                     ),
                   ],
                 ),
@@ -169,15 +181,6 @@ class _WishlistItemCard extends ConsumerWidget {
                                   ref
                                       .read(wishlistProvider.notifier)
                                       .remove(product.id);
-                                  ScaffoldMessenger.of(context)
-                                    ..hideCurrentSnackBar()
-                                    ..showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          'Moved ${product.title} to cart',
-                                        ),
-                                      ),
-                                    );
                                 }
                               : null,
                           icon: const Icon(

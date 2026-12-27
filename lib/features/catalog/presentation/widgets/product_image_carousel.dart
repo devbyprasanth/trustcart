@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:trustcart/core/widgets/image_viewer_page.dart';
 import 'package:trustcart/features/catalog/presentation/widgets/product_image.dart';
 
 /// Auto-sliding product gallery carousel with dot indicators and an optional
@@ -11,11 +12,15 @@ class ProductImageCarousel extends StatefulWidget {
     required this.images,
     this.topRightOverlay,
     this.autoSlideInterval = const Duration(seconds: 4),
+    this.enableFullScreenViewer = true,
+    this.viewerTitle,
   });
 
   final List<String> images;
   final Widget? topRightOverlay;
   final Duration autoSlideInterval;
+  final bool enableFullScreenViewer;
+  final String? viewerTitle;
 
   @override
   State<ProductImageCarousel> createState() => _ProductImageCarouselState();
@@ -80,7 +85,21 @@ class _ProductImageCarouselState extends State<ProductImageCarousel> {
               setState(() => _currentPage = index);
               _startAutoSlide();
             },
-            itemBuilder: (_, index) => ProductImage(imageUrl: images[index]),
+            itemBuilder: (_, index) {
+              final image = ProductImage(imageUrl: images[index]);
+              if (!widget.enableFullScreenViewer) return image;
+              return GestureDetector(
+                onTap: () {
+                  ImageViewerPage.open(
+                    context,
+                    images: images,
+                    initialIndex: index,
+                    title: widget.viewerTitle,
+                  );
+                },
+                child: image,
+              );
+            },
           ),
         ),
         if (widget.topRightOverlay != null)

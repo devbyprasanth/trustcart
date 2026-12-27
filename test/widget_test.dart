@@ -14,12 +14,12 @@ class _FakeApiClient implements ApiClient {
       'banners': [
         {
           'id': 'b1',
-          'imageUrl': 'assets/images/banners/christmas_santa.jpg',
+          'imageUrl': 'assets/images/banners/christmas_santa.webp',
           'categoryId': 'all',
         },
         {
           'id': 'b2',
-          'imageUrl': 'assets/images/banners/shoes.jpg',
+          'imageUrl': 'assets/images/banners/shoes.webp',
           'categoryId': 'fashion',
         },
       ],
@@ -91,11 +91,14 @@ void main() {
     expect(find.text('Studio Headphones'), findsOneWidget);
     expect(find.text('Cotton Hoodie'), findsNothing);
 
-    // Add to cart
+    // Open product detail and add to cart
+    await tester.ensureVisible(find.text('Studio Headphones'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Studio Headphones'));
+    await tester.pumpAndSettle();
+
     final addToCartButton =
         find.byIcon(Icons.add_shopping_cart_rounded).first;
-    await tester.ensureVisible(addToCartButton);
-    await tester.pumpAndSettle();
     await tester.tap(addToCartButton);
     await tester.pump();
 
@@ -105,6 +108,10 @@ void main() {
     expect(container.read(cartProvider).totalItems, 1);
     expect(container.read(cartProvider).subtotal, 1299.0);
     expect(container.read(cartProvider).shippingFee, 0.0);
+
+    // Return to home
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     // Switch to Category, Cart, and Profile tabs
     await tester.tap(find.text('Category'));
@@ -121,7 +128,8 @@ void main() {
     expect(find.text('My Wishlist'), findsOneWidget);
 
     await tester.tap(find.text('My Wishlist'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Your wishlist is empty'), findsOneWidget);
   });
 }

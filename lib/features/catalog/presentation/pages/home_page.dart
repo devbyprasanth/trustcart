@@ -2,12 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:trustcart/core/constants/api_constants.dart';
 import 'package:trustcart/core/responsive/responsive_layout.dart';
-import 'package:trustcart/features/cart/presentation/pages/cart_page.dart';
-import 'package:trustcart/features/cart/presentation/providers/cart_provider.dart';
+import 'package:trustcart/core/widgets/skeleton_loaders.dart';
 import 'package:trustcart/features/catalog/presentation/providers/catalog_providers.dart';
 import 'package:trustcart/features/catalog/presentation/widgets/category_chips.dart';
 import 'package:trustcart/features/catalog/presentation/widgets/product_card.dart';
 import 'package:trustcart/features/catalog/presentation/widgets/promo_banner_carousel.dart';
+import 'package:trustcart/features/notifications/presentation/pages/notifications_page.dart';
+import 'package:trustcart/features/notifications/presentation/providers/notification_provider.dart';
 
 /// Main responsive storefront page for TrustCart.
 class HomePage extends ConsumerStatefulWidget {
@@ -30,7 +31,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget build(BuildContext context) {
     final catalogAsync = ref.watch(catalogProvider);
     final filteredProductsAsync = ref.watch(filteredProductsProvider);
-    final cartCount = ref.watch(cartProvider.select((s) => s.totalItems));
+    final unreadCount = ref.watch(unreadNotificationsCountProvider);
     final isWide = !ResponsiveLayout.isMobile(context);
 
     return Scaffold(
@@ -39,7 +40,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         title: Row(
           children: [
             Image.asset(
-              'assets/images/logo.png',
+              'assets/images/logo.webp',
               width: 34,
               height: 34,
               fit: BoxFit.contain,
@@ -66,14 +67,16 @@ class _HomePageState extends ConsumerState<HomePage> {
             child: IconButton(
               onPressed: () {
                 Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const CartPage()),
+                  MaterialPageRoute<void>(
+                    builder: (_) => const NotificationsPage(),
+                  ),
                 );
               },
-              tooltip: 'Shopping Cart',
+              tooltip: 'Notifications',
               icon: Badge.count(
-                count: cartCount,
-                isLabelVisible: cartCount > 0,
-                child: const Icon(Icons.shopping_cart_outlined),
+                count: unreadCount,
+                isLabelVisible: unreadCount > 0,
+                child: const Icon(Icons.notifications_outlined),
               ),
             ),
           ),
@@ -89,8 +92,13 @@ class _HomePageState extends ConsumerState<HomePage> {
               final padding = horizontalPaddingForWidth(constraints.maxWidth);
               final columns = gridColumnsForWidth(constraints.maxWidth);
 
-              return CustomScrollView(
-                slivers: [
+              return RefreshIndicator(
+                color: Theme.of(context).colorScheme.primary,
+                backgroundColor: Colors.white,
+                onRefresh: () => ref.refresh(catalogProvider.future),
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
                   if (!isWide)
                     SliverToBoxAdapter(
                       child: Padding(
@@ -99,9 +107,13 @@ class _HomePageState extends ConsumerState<HomePage> {
                       ),
                     ),
                   catalogAsync.when(
-                    loading: () => const SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Center(child: CircularProgressIndicator()),
+                    loading: () => SliverToBoxAdapter(
+                      child: HomeCatalogSkeleton(
+                        maxWidth: constraints.maxWidth,
+                        padding: padding,
+                        columns: columns,
+                        isWide: isWide,
+                      ),
                     ),
                     error: (error, _) => SliverFillRemaining(
                       hasScrollBody: false,
@@ -121,19 +133,27 @@ class _HomePageState extends ConsumerState<HomePage> {
                               ),
                             ),
                           ),
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: padding),
+                        SliverPersistentHeader(
+                          pinned: true,
+                          delegate: _StickyCategoryHeaderDelegate(
+                            padding: padding,
+                            backgroundColor: Theme.of(context)
+                                .scaffoldBackgroundColor,
                             child: CategoryChips(
                               categories: catalog.categories.take(5).toList(),
                             ),
                           ),
                         ),
-                        const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                        const SliverToBoxAdapter(child: SizedBox(height: 8)),
                         filteredProductsAsync.when(
-                          loading: () => const SliverFillRemaining(
-                            hasScrollBody: false,
-                            child: Center(child: CircularProgressIndicator()),
+                          loading: () => SliverToBoxAdapter(
+                            child: ProductGridSkeleton(
+                              maxWidth: constraints.maxWidth,
+                              padding: isWide ? padding : 12,
+                              columns: columns,
+                              isWide: isWide,
+                              shrinkWrap: true,
+                            ),
                           ),
                           error: (error, _) => SliverFillRemaining(
                             hasScrollBody: false,
@@ -170,9 +190,9 @@ class _HomePageState extends ConsumerState<HomePage> {
 
                             return SliverPadding(
                               padding: EdgeInsets.fromLTRB(
-                                padding,
+                                isWide ? padding : 12,
                                 0,
-                                padding,
+                                isWide ? padding : 12,
                                 32,
                               ),
                               sliver: SliverGrid(
@@ -183,11 +203,13 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 ),
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: columns,
-                                  mainAxisSpacing: 16,
-                                  crossAxisSpacing: 16,
-                                  childAspectRatio: 0.68,
-                                ),
+                                      crossAxisCount: columns,
+                                      mainAxisSpacing: isWide ? 16 : 12,
+                                      crossAxisSpacing: isWide ? 16 : 12,
+                                      childAspectRatio: cardAspectRatioForWidth(
+                                        constraints.maxWidth,
+                                      ),
+                                    ),
                               ),
                             );
                           },
@@ -196,6 +218,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     ),
                   ),
                 ],
+                ),
               );
             },
           ),
@@ -235,11 +258,54 @@ class _SearchField extends ConsumerWidget {
   }
 }
 
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({
-    required this.message,
-    required this.onRetry,
+class _StickyCategoryHeaderDelegate extends SliverPersistentHeaderDelegate {
+  _StickyCategoryHeaderDelegate({
+    required this.padding,
+    required this.backgroundColor,
+    required this.child,
   });
+
+  final double padding;
+  final Color backgroundColor;
+  final Widget child;
+
+  static const double _height = 60;
+
+  @override
+  double get minExtent => _height;
+
+  @override
+  double get maxExtent => _height;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        border: overlapsContent || shrinkOffset > 0
+            ? Border(bottom: BorderSide(color: Colors.grey.shade200))
+            : null,
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: padding, vertical: 8),
+        child: child,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRebuild(covariant _StickyCategoryHeaderDelegate oldDelegate) =>
+      padding != oldDelegate.padding ||
+      backgroundColor != oldDelegate.backgroundColor ||
+      child != oldDelegate.child;
+}
+
+class _ErrorView extends StatelessWidget {
+  const _ErrorView({required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;

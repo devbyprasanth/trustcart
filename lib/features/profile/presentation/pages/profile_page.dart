@@ -2,8 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trustcart/core/constants/api_constants.dart';
 import 'package:trustcart/core/responsive/responsive_layout.dart';
-import 'package:trustcart/features/cart/presentation/providers/cart_provider.dart';
-import 'package:trustcart/features/navigation/presentation/providers/navigation_provider.dart';
+import 'package:trustcart/core/theme/app_theme.dart';
+import 'package:trustcart/features/auth/presentation/pages/auth_page.dart';
+import 'package:trustcart/features/auth/presentation/providers/auth_provider.dart';
+import 'package:trustcart/features/auth/presentation/widgets/profile_avatar_widget.dart';
+import 'package:trustcart/features/orders/presentation/pages/orders_page.dart';
+import 'package:trustcart/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:trustcart/features/profile/presentation/widgets/contact_us_sheet.dart';
+import 'package:trustcart/features/profile/presentation/widgets/interactive_footer_artwork.dart';
 import 'package:trustcart/features/wishlist/presentation/pages/wishlist_page.dart';
 import 'package:trustcart/features/wishlist/presentation/providers/wishlist_provider.dart';
 
@@ -11,60 +17,167 @@ import 'package:trustcart/features/wishlist/presentation/providers/wishlist_prov
 class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
 
+  void _openAuth(BuildContext context) {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const PhoneAuthPage()));
+  }
+
+  void _openEditProfile(BuildContext context) {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const EditProfilePage()));
+  }
+
+  Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
+    final shouldSignOut = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Sign Out'),
+        content: const Text('Are you sure you want to sign out?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Sign Out'),
+          ),
+        ],
+      ),
+    );
+    if (shouldSignOut == true) {
+      await ref.read(authProvider.notifier).signOut();
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final cartCount = ref.watch(cartProvider.select((s) => s.totalItems));
+    final authState = ref.watch(authProvider);
+    final user = authState.user;
+    final profile = authState.profile;
     final wishlistCount = ref.watch(wishlistProvider.select((s) => s.length));
+
+    final rawName = profile?.displayName ?? user?.displayName ?? '';
+    final displayName = rawName.trim().isNotEmpty
+        ? rawName.trim()
+        : 'TrustCart Member';
+    final contactSubtitle = (user?.phoneNumber?.isNotEmpty ?? false)
+        ? user!.phoneNumber!
+        : (user?.email?.isNotEmpty ?? false)
+        ? user!.email!
+        : 'Verified account';
+    final gender = profile?.gender;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: Breakpoints.tablet,
-          ),
+          constraints: const BoxConstraints(maxWidth: Breakpoints.tablet),
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
               Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 30,
-                        backgroundColor:
-                            colorScheme.primary.withValues(alpha: 0.12),
-                        child: Icon(
-                          Icons.person_rounded,
-                          size: 32,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: authState.isSignedIn
+                      ? () => _openEditProfile(context)
+                      : null,
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
                           children: [
-                            Text(
-                              'TrustCart Guest',
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                            ProfileAvatarWidget(
+                              radius: 32,
+                              photoPath: profile?.photoPath,
+                              photoUrl: user?.photoURL ?? profile?.photoUrl,
+                              displayName: authState.isSignedIn
+                                  ? displayName
+                                  : null,
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Sign in to sync orders and wishlist',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: Colors.grey.shade600,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          authState.isSignedIn
+                                              ? displayName
+                                              : 'TrustCart Guest',
+                                          style: theme.textTheme.titleMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                        ),
+                                      ),
+                                      if (authState.isSignedIn) ...[
+                                        const SizedBox(width: 6),
+                                        const Icon(
+                                          Icons.verified_rounded,
+                                          size: 18,
+                                          color: Colors.green,
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    authState.isSignedIn ? contactSubtitle : 'Login or sign up to sync your account',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: Colors.grey.shade600,
+                                    ),
+                                  ),
+                                  if (authState.isSignedIn &&
+                                      gender != null) ...[
+                                    const SizedBox(height: 6),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppTheme.primaryPurple
+                                            .withValues(alpha: 0.08),
+                                        borderRadius: BorderRadius.circular(99),
+                                      ),
+                                      child: Text(
+                                        gender.label,
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppTheme.primaryPurple,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ],
                               ),
                             ),
                           ],
                         ),
-                      ),
-                    ],
+                        if (!authState.isSignedIn) ...[
+                          const SizedBox(height: 16),
+                          SizedBox(
+                            height: 48,
+                            child: FilledButton.icon(
+                              onPressed: () => _openAuth(context),
+                              icon: const Icon(Icons.login_rounded, size: 19),
+                              label: const Text(
+                                'Login / Sign Up',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -73,30 +186,17 @@ class ProfilePage extends ConsumerWidget {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.shopping_cart_outlined),
-                      title: const Text('My Cart'),
-                      trailing: Text(
-                        '$cartCount items',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.primary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      onTap: () => ref
-                          .read(selectedTabProvider.notifier)
-                          .select(AppTab.cart),
-                    ),
-                    const Divider(height: 1),
-                    ListTile(
                       leading: const Icon(Icons.favorite_border_rounded),
                       title: const Text('My Wishlist'),
-                      trailing: Text(
-                        '$wishlistCount items',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.primary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      trailing: wishlistCount > 0
+                          ? Text(
+                              '$wishlistCount items',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            )
+                          : const Icon(Icons.chevron_right_rounded),
                       onTap: () {
                         Navigator.of(context).push(
                           MaterialPageRoute<void>(
@@ -106,10 +206,17 @@ class ProfilePage extends ConsumerWidget {
                       },
                     ),
                     const Divider(height: 1),
-                    const ListTile(
-                      leading: Icon(Icons.local_shipping_outlined),
-                      title: Text('Orders & Tracking'),
-                      trailing: Icon(Icons.chevron_right_rounded),
+                    ListTile(
+                      leading: const Icon(Icons.local_shipping_outlined),
+                      title: const Text('Orders & Tracking'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const OrdersPage(),
+                          ),
+                        );
+                      },
                     ),
                     const Divider(height: 1),
                     const ListTile(
@@ -118,15 +225,30 @@ class ProfilePage extends ConsumerWidget {
                       trailing: Icon(Icons.chevron_right_rounded),
                     ),
                     const Divider(height: 1),
-                    const ListTile(
-                      leading: Icon(Icons.help_outline_rounded),
-                      title: Text('Help & Support'),
-                      trailing: Icon(Icons.chevron_right_rounded),
+                    ListTile(
+                      leading: const Icon(Icons.support_agent_rounded),
+                      title: const Text('Contact Us'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => showContactUsSheet(context),
                     ),
+                    if (authState.isSignedIn) ...[
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const Icon(
+                          Icons.logout_rounded,
+                          color: Colors.red,
+                        ),
+                        title: const Text(
+                          'Sign Out',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                        onTap: () => _confirmSignOut(context, ref),
+                      ),
+                    ],
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               Center(
                 child: Text(
                   '${ApiConstants.appName} • v1.0.0',
@@ -135,6 +257,9 @@ class ProfilePage extends ConsumerWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 16),
+              const InteractiveFooterArtwork(),
+              const SizedBox(height: 8),
             ],
           ),
         ),

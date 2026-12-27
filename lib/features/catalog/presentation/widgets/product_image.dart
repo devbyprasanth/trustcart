@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trustcart/core/widgets/shimmer_box.dart';
 
 /// Displays a product image with loading and offline/error fallback states.
 class ProductImage extends StatelessWidget {
@@ -32,12 +33,7 @@ class ProductImage extends StatelessWidget {
                     fit: fit,
                     loadingBuilder: (context, child, loadingProgress) {
                       if (loadingProgress == null) return child;
-                      return Center(
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colorScheme.primary.withValues(alpha: 0.5),
-                        ),
-                      );
+                      return const ShimmerBox();
                     },
                     errorBuilder: (context, error, stackTrace) {
                       return _FallbackIcon(color: colorScheme.primary);

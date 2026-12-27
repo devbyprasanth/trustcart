@@ -17,4 +17,24 @@ class ApiConstants {
   /// Live REST API configuration (used when [useLocalSampleData] is false).
   static const String baseUrl = 'https://api.trustcart.store/v1';
   static const String catalogEndpoint = '/catalog';
+
+  /// Support contact settings.
+  static const ContactSettings settings = ContactSettings(
+    phone: '+91 63835 68511',
+    whatsapp: '+91 63835 68511',
+    email: 'prasanthvj2222@gmail.com',
+  );
+}
+
+/// Contact details used for both display and native app actions.
+class ContactSettings {
+  const ContactSettings({
+    required this.phone,
+    required this.whatsapp,
+    required this.email,
+  });
+
+  final String phone;
+  final String whatsapp;
+  final String email;
 }

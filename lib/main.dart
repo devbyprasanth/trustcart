@@ -1,10 +1,17 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:trustcart/core/constants/api_constants.dart';
 import 'package:trustcart/core/theme/app_theme.dart';
 import 'package:trustcart/features/navigation/presentation/pages/main_shell_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    debugPrint('Firebase initialization skipped: $e');
+  }
   runApp(const ProviderScope(child: TrustCartApp()));
 }
 

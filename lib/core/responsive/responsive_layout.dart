@@ -20,7 +20,14 @@ int gridColumnsForWidth(double width) {
 double horizontalPaddingForWidth(double width) {
   if (width >= Breakpoints.tablet) return 32;
   if (width >= Breakpoints.mobile) return 24;
-  return 16;
+  return 10;
+}
+
+/// Returns a balanced product card aspect ratio (keeps 1:1 image + details).
+double cardAspectRatioForWidth(double width) {
+  if (width >= Breakpoints.tablet) return 0.68;
+  if (width >= Breakpoints.mobile) return 0.62;
+  return 0.59;
 }
 
 /// Renders different layouts for mobile, tablet, and desktop screen sizes.
