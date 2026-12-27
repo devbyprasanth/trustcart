@@ -5,14 +5,22 @@ class BannerModel extends BannerItem {
   const BannerModel({
     required super.id,
     required super.imageUrl,
-    required super.categoryId,
+    super.linkType,
+    super.linkValue,
   });
 
   factory BannerModel.fromJson(Map<String, dynamic> json) {
+    final linkType = BannerLinkType.fromString(json['linkType'] as String?);
+    final linkValue =
+        (json['linkValue'] as String?) ??
+        (json['categoryId'] as String?) ??
+        'all';
+
     return BannerModel(
       id: json['id'] as String? ?? '',
       imageUrl: json['imageUrl'] as String? ?? '',
-      categoryId: json['categoryId'] as String? ?? 'all',
+      linkType: linkType,
+      linkValue: linkValue,
     );
   }
 }

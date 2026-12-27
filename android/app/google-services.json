@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "867153936561",
+    "project_id": "prasant-c6156",
+    "storage_bucket": "prasant-c6156.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:867153936561:android:f7da1b583dad1ebb8fe290",
+        "android_client_info": {
+          "package_name": "com.trustcart.store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "867153936561-plvkg8bsf2lekjqubsl5d8r8k7ponv82.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.trustcart.store",
+            "certificate_hash": "cba06a8d3e7ac7c6969fd070aef44a526486d49c"
+          }
+        },
+        {
+          "client_id": "867153936561-q6vmcr2btubfra9a6dm4ql977bb7n144.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIMu3o_dQkWdfVvT_14sk0R-u7IZXo-VM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "867153936561-q6vmcr2btubfra9a6dm4ql977bb7n144.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

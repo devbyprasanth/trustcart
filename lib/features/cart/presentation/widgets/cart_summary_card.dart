@@ -1,10 +1,14 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:trustcart/core/constants/payment_constants.dart';
+import 'package:trustcart/core/theme/app_theme.dart';
 import 'package:trustcart/core/utils/currency_formatter.dart';
+import 'package:trustcart/core/widgets/app_loader.dart';
 import 'package:trustcart/features/cart/presentation/providers/cart_provider.dart';
 import 'package:trustcart/features/navigation/presentation/providers/navigation_provider.dart';
+import 'package:trustcart/features/payment/presentation/providers/payment_provider.dart';
 
-/// Displays cart totals and checkout action.
+/// Displays cart totals and triggers Razorpay checkout.
 class CartSummaryCard extends ConsumerWidget {
   const CartSummaryCard({super.key});
 
@@ -13,6 +17,9 @@ class CartSummaryCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final cart = ref.watch(cartProvider);
+    final isProcessing = ref.watch(
+      paymentProvider.select((s) => s.isProcessing),
+    );
 
     return Card(
       child: Padding(
@@ -55,13 +62,75 @@ class CartSummaryCard extends ConsumerWidget {
               value: formatInr(cart.total),
               isTotal: true,
             ),
-            const SizedBox(height: 20),
-            FilledButton.icon(
-              onPressed: cart.items.isEmpty
-                  ? null
-                  : () => _handleCheckout(context, ref, cart.total),
-              icon: const Icon(Icons.lock_outline_rounded),
-              label: const Text('Proceed to Checkout'),
+            if (PaymentConstants.useDemoMode) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: AppTheme.primaryPurple.withValues(alpha: 0.06),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(
+                      Icons.science_outlined,
+                      size: 16,
+                      color: AppTheme.primaryPurple,
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Razorpay Test Mode — no real money is charged',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: AppTheme.primaryPurple,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 18),
+            SizedBox(
+              height: 52,
+              child: IgnorePointer(
+                ignoring: isProcessing,
+                child: FilledButton(
+                  onPressed: cart.items.isEmpty
+                      ? null
+                      : () {
+                          if (!isProcessing) {
+                            _handleCheckout(context, ref, cart);
+                          }
+                        },
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: isProcessing
+                      ? const AppLoader.button()
+                      : const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.lock_outline_rounded, size: 19),
+                            SizedBox(width: 8),
+                            Text(
+                              'Proceed to Checkout',
+                              style: TextStyle(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                ),
+              ),
             ),
           ],
         ),
@@ -72,37 +141,93 @@ class CartSummaryCard extends ConsumerWidget {
   Future<void> _handleCheckout(
     BuildContext context,
     WidgetRef ref,
-    double total,
+    CartState cart,
   ) async {
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(
-          Icons.check_circle_rounded,
-          color: Colors.green,
-          size: 48,
-        ),
-        title: const Text('Order Placed!'),
-        content: Text(
-          'Thank you for shopping with TrustCart. '
-          'Your order of ${formatInr(total)} has been confirmed.',
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () {
-              ref.read(cartProvider.notifier).clearCart();
-              Navigator.of(dialogContext).pop();
-              if (Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              } else {
-                ref.read(selectedTabProvider.notifier).select(AppTab.home);
-              }
-            },
-            child: const Text('Continue Shopping'),
+    final result = await ref.read(paymentProvider.notifier).payWithRazorpay(
+          amount: cart.total,
+          items: cart.items,
+        );
+
+    if (!context.mounted) return;
+
+    if (result.isSuccess) {
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => AlertDialog(
+          icon: const Icon(
+            Icons.check_circle_rounded,
+            color: Colors.green,
+            size: 52,
           ),
-        ],
-      ),
-    );
+          title: const Text(
+            'Payment Successful!',
+            textAlign: TextAlign.center,
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Your order of ${formatInr(cart.total)} has been confirmed.',
+                textAlign: TextAlign.center,
+              ),
+              if (result.paymentId != null && result.paymentId!.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surfaceLight,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppTheme.borderSubtle),
+                  ),
+                  child: Text(
+                    'Payment ID: ${result.paymentId}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.textMuted,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: [
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () {
+                  ref.read(cartProvider.notifier).clearCart();
+                  Navigator.of(dialogContext).pop();
+                  if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  } else {
+                    ref.read(selectedTabProvider.notifier).select(AppTab.home);
+                  }
+                },
+                child: const Text('Continue Shopping'),
+              ),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
+    final message = result.errorMessage;
+    if (message != null && message.isNotEmpty) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(message),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+    }
   }
 }
 

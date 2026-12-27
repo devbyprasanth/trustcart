@@ -3,7 +3,11 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trustcart/core/responsive/responsive_layout.dart';
+import 'package:trustcart/core/utils/app_launcher.dart';
+import 'package:trustcart/core/widgets/shimmer_box.dart';
 import 'package:trustcart/features/catalog/domain/entities/banner_item.dart';
+import 'package:trustcart/features/catalog/presentation/pages/category_products_page.dart';
+import 'package:trustcart/features/catalog/presentation/pages/product_detail_page.dart';
 import 'package:trustcart/features/catalog/presentation/providers/catalog_providers.dart';
 
 /// Auto-sliding full-image carousel where each curved banner card slides
@@ -90,6 +94,61 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
     _startAutoSlide();
   }
 
+  Future<void> _handleBannerTap(BannerItem banner) async {
+    final value = banner.linkValue.trim();
+    if (value.isEmpty) return;
+
+    switch (banner.linkType) {
+      case BannerLinkType.custom:
+        final opened = await AppLauncher.openUrl(value);
+        if (!opened && mounted) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(
+                content: Text('Unable to open link.'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+        }
+        return;
+
+      case BannerLinkType.product:
+        final catalog = ref.read(catalogProvider).asData?.value;
+        if (catalog == null) return;
+        final matches = catalog.products.where((p) => p.id == value);
+        if (matches.isEmpty) return;
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ProductDetailPage(product: matches.first),
+          ),
+        );
+        return;
+
+      case BannerLinkType.category:
+        if (value == 'all') {
+          ref.read(selectedCategoryProvider.notifier).select('all');
+          return;
+        }
+        final catalog = ref.read(catalogProvider).asData?.value;
+        if (catalog == null) {
+          ref.read(selectedCategoryProvider.notifier).select(value);
+          return;
+        }
+        final matches = catalog.categories.where((c) => c.id == value);
+        if (matches.isEmpty) {
+          ref.read(selectedCategoryProvider.notifier).select(value);
+          return;
+        }
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => CategoryProductsPage(category: matches.first),
+          ),
+        );
+        return;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.banners.isEmpty) return const SizedBox.shrink();
@@ -106,8 +165,8 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
         final viewportFraction = isDesktop
             ? 0.46
             : isTablet
-                ? 0.62
-                : 0.90;
+            ? 0.62
+            : 0.90;
         final cardWidth = (width * viewportFraction) - 12;
         final height = (cardWidth / 2.2).clamp(130.0, 290.0);
         _ensureController(viewportFraction);
@@ -130,11 +189,7 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
                       final banner = widget.banners[index];
                       return _CurvedBannerCard(
                         banner: banner,
-                        onTap: () {
-                          ref
-                              .read(selectedCategoryProvider.notifier)
-                              .select(banner.categoryId);
-                        },
+                        onTap: () => _handleBannerTap(banner),
                       );
                     },
                   ),
@@ -149,7 +204,7 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
                           onPressed: () {
                             final prev =
                                 (_currentPage - 1 + widget.banners.length) %
-                                    widget.banners.length;
+                                widget.banners.length;
                             _goToPage(prev);
                           },
                         ),
@@ -206,10 +261,7 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
 }
 
 class _CurvedBannerCard extends StatelessWidget {
-  const _CurvedBannerCard({
-    required this.banner,
-    required this.onTap,
-  });
+  const _CurvedBannerCard({required this.banner, required this.onTap});
 
   final BannerItem banner;
   final VoidCallback onTap;
@@ -236,24 +288,26 @@ class _CurvedBannerCard extends StatelessWidget {
                   ),
                 )
               : banner.isNetworkImage
-                  ? Image.network(
-                      banner.imageUrl,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: double.infinity,
-                      errorBuilder: (_, _, _) => Container(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .primary
-                            .withValues(alpha: 0.1),
-                      ),
-                    )
-                  : Image.asset(
-                      banner.imageUrl,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: double.infinity,
-                    ),
+              ? Image.network(
+                  banner.imageUrl,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: double.infinity,
+                  loadingBuilder: (_, child, progress) {
+                    if (progress == null) return child;
+                    return ShimmerBox(borderRadius: BorderRadius.circular(20));
+                  },
+                  errorBuilder: (_, _, _) => Container(
+                    color: Theme.of(context).colorScheme.primary
+                        .withValues(alpha: 0.1),
+                  ),
+                )
+              : Image.asset(
+                  banner.imageUrl,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: double.infinity,
+                ),
         ),
       ),
     );
@@ -261,10 +315,7 @@ class _CurvedBannerCard extends StatelessWidget {
 }
 
 class _CarouselNavButton extends StatelessWidget {
-  const _CarouselNavButton({
-    required this.icon,
-    required this.onPressed,
-  });
+  const _CarouselNavButton({required this.icon, required this.onPressed});
 
   final IconData icon;
   final VoidCallback onPressed;

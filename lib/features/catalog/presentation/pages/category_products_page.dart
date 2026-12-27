@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trustcart/core/responsive/responsive_layout.dart';
+import 'package:trustcart/core/widgets/skeleton_loaders.dart';
 import 'package:trustcart/features/cart/presentation/pages/cart_page.dart';
 import 'package:trustcart/features/cart/presentation/providers/cart_provider.dart';
 import 'package:trustcart/features/catalog/domain/entities/category.dart';
@@ -42,7 +43,14 @@ class CategoryProductsPage extends ConsumerWidget {
         ],
       ),
       body: catalogAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: Breakpoints.maxContentWidth,
+            ),
+            child: const ProductGridSkeleton(),
+          ),
+        ),
         error: (error, _) => Center(child: Text(error.toString())),
         data: (catalog) {
           final products = catalog.products
@@ -85,17 +93,27 @@ class CategoryProductsPage extends ConsumerWidget {
                   );
                   final columns = gridColumnsForWidth(constraints.maxWidth);
 
-                  return GridView.builder(
-                    padding: EdgeInsets.all(padding),
+                  final isWide = constraints.maxWidth >= Breakpoints.mobile;
+
+                  return RefreshIndicator(
+                    color: Theme.of(context).colorScheme.primary,
+                    backgroundColor: Colors.white,
+                    onRefresh: () => ref.refresh(catalogProvider.future),
+                    child: GridView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: EdgeInsets.all(isWide ? padding : 12),
                     itemCount: products.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: columns,
-                      mainAxisSpacing: 16,
-                      crossAxisSpacing: 16,
-                      childAspectRatio: 0.68,
+                      mainAxisSpacing: isWide ? 16 : 12,
+                      crossAxisSpacing: isWide ? 16 : 12,
+                      childAspectRatio: cardAspectRatioForWidth(
+                        constraints.maxWidth,
+                      ),
                     ),
                     itemBuilder: (_, index) =>
                         ProductCard(product: products[index]),
+                    ),
                   );
                 },
               ),
