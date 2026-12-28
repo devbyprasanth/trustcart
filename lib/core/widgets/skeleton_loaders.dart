@@ -23,13 +23,31 @@ class HomeCatalogSkeleton extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Promo banner skeleton
+        // Promo banner skeleton (matches 2 side-by-side cards on desktop)
         Padding(
           padding: EdgeInsets.fromLTRB(padding, 16, padding, 16),
-          child: ShimmerBox(
-            height: isWide ? 220 : 168,
-            borderRadius: BorderRadius.circular(20),
-          ),
+          child: maxWidth >= Breakpoints.tablet
+              ? Row(
+                  children: [
+                    Expanded(
+                      child: ShimmerBox(
+                        height: 240,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: ShimmerBox(
+                        height: 240,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                  ],
+                )
+              : ShimmerBox(
+                  height: isWide ? 220 : 168,
+                  borderRadius: BorderRadius.circular(20),
+                ),
         ),
         // Category chips skeleton row
         SizedBox(
@@ -84,13 +102,11 @@ class ProductGridSkeleton extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final effectiveWidth = maxWidth ?? constraints.maxWidth;
-        final effectiveWide =
-            isWide ?? (effectiveWidth >= Breakpoints.mobile);
+        final effectiveWide = isWide ?? (effectiveWidth >= Breakpoints.mobile);
         final effectivePadding =
             padding ??
             (effectiveWide ? horizontalPaddingForWidth(effectiveWidth) : 12);
-        final effectiveColumns =
-            columns ?? gridColumnsForWidth(effectiveWidth);
+        final effectiveColumns = columns ?? gridColumnsForWidth(effectiveWidth);
 
         return GridView.builder(
           shrinkWrap: shrinkWrap,
@@ -130,10 +146,7 @@ class _ProductCardSkeleton extends StatelessWidget {
       child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            flex: 5,
-            child: ShimmerBox(),
-          ),
+          Expanded(flex: 5, child: ShimmerBox()),
           Expanded(
             flex: 4,
             child: Padding(
@@ -197,33 +210,38 @@ class CategoriesGridSkeleton extends StatelessWidget {
             final columns = constraints.maxWidth >= Breakpoints.tablet
                 ? 5
                 : constraints.maxWidth >= Breakpoints.mobile
-                    ? 4
-                    : 3;
+                ? 4
+                : 3;
 
             return GridView.builder(
               padding: EdgeInsets.all(padding),
               itemCount: itemCount,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: columns,
-                mainAxisSpacing: 18,
+                mainAxisSpacing: 16,
                 crossAxisSpacing: 14,
-                childAspectRatio: 0.82,
+                childAspectRatio: columns <= 3 ? 0.76 : 0.82,
               ),
-              itemBuilder: (_, _) => const Column(
-                children: [
-                  Expanded(
-                    child: AspectRatio(
-                      aspectRatio: 1,
-                      child: ShimmerBox(shape: BoxShape.circle),
+              itemBuilder: (_, _) => const Padding(
+                padding: EdgeInsets.all(4),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: ShimmerBox(shape: BoxShape.circle),
+                        ),
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 8),
-                  ShimmerBox(
-                    width: 64,
-                    height: 12,
-                    borderRadius: BorderRadius.all(Radius.circular(6)),
-                  ),
-                ],
+                    SizedBox(height: 8),
+                    ShimmerBox(
+                      width: 64,
+                      height: 12,
+                      borderRadius: BorderRadius.all(Radius.circular(6)),
+                    ),
+                  ],
+                ),
               ),
             );
           },

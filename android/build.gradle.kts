@@ -19,6 +19,14 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Workaround: third-party plugin lintVital tasks crash on JDK 17 with
+// NoSuchMethodError: List.removeLast() (a JDK 21 API used by newer lint).
+subprojects {
+    tasks.matching { it.name.contains("lintVital") }.configureEach {
+        enabled = false
+    }
+}
+
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }

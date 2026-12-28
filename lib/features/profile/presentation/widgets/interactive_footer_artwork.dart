@@ -289,9 +289,14 @@ class _InteractiveFooterArtworkState extends State<InteractiveFooterArtwork>
                       left: 12,
                       right: 12,
                       top: _popupTop(active, h),
-                      child: _HotspotMessageCard(
-                        hotspot: active,
-                        onClose: _dismissPopup,
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 380),
+                          child: _HotspotMessageCard(
+                            hotspot: active,
+                            onClose: _dismissPopup,
+                          ),
+                        ),
                       ),
                     ),
                 ],
@@ -436,6 +441,7 @@ class _HotspotMessageCard extends StatelessWidget {
           ),
         ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               width: 42,
@@ -447,7 +453,7 @@ class _HotspotMessageCard extends StatelessWidget {
               child: Icon(hotspot.icon, color: hotspot.accentColor, size: 22),
             ),
             const SizedBox(width: 12),
-            Expanded(
+            Flexible(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -470,6 +476,7 @@ class _HotspotMessageCard extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(width: 4),
             IconButton(
               onPressed: onClose,
               visualDensity: VisualDensity.compact,

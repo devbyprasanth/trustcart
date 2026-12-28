@@ -72,7 +72,12 @@ void main() {
       ),
     );
 
-    await tester.pumpAndSettle();
+    Future<void> settle() async {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+    }
+
+    await settle();
 
     expect(find.text('TrustCart'), findsOneWidget);
     expect(find.byType(PromoBannerCarousel), findsOneWidget);
@@ -81,21 +86,21 @@ void main() {
 
     // Verify carousel auto-slides cleanly
     await tester.pump(const Duration(seconds: 4));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.byType(PromoBannerCarousel), findsOneWidget);
 
     // Filter by Electronics
     await tester.tap(find.widgetWithText(FilterChip, 'Electronics'));
-    await tester.pumpAndSettle();
+    await settle();
 
     expect(find.text('Studio Headphones'), findsOneWidget);
     expect(find.text('Cotton Hoodie'), findsNothing);
 
     // Open product detail and add to cart
     await tester.ensureVisible(find.text('Studio Headphones'));
-    await tester.pumpAndSettle();
+    await settle();
     await tester.tap(find.text('Studio Headphones'));
-    await tester.pumpAndSettle();
+    await settle();
 
     final addToCartButton =
         find.byIcon(Icons.add_shopping_cart_rounded).first;
@@ -111,19 +116,19 @@ void main() {
 
     // Return to home
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await settle();
 
     // Switch to Category, Cart, and Profile tabs
     await tester.tap(find.text('Category'));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.text('Categories'), findsOneWidget);
 
     await tester.tap(find.text('Cart'));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.text('Your Cart'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
-    await tester.pumpAndSettle();
+    await settle();
     expect(find.text('TrustCart Guest'), findsOneWidget);
     expect(find.text('My Wishlist'), findsOneWidget);
 

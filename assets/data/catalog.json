@@ -311,9 +311,9 @@
       "rating": 4.5,
       "reviewCount": 164,
       "categoryId": "fashion",
-      "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+      "imageUrl": "assets/images/categories/footwear.webp",
       "images": [
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80"
+        "assets/images/categories/footwear.webp"
       ],
       "inStock": true,
       "badge": null,
@@ -378,9 +378,9 @@
       "rating": 4.8,
       "reviewCount": 276,
       "categoryId": "home",
-      "imageUrl": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=600&q=80",
+      "imageUrl": "assets/images/categories/kitchen.webp",
       "images": [
-        "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=800&q=80"
+        "assets/images/categories/kitchen.webp"
       ],
       "inStock": true,
       "badge": "Popular",
@@ -411,9 +411,9 @@
       "rating": 4.9,
       "reviewCount": 128,
       "categoryId": "accessories",
-      "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
+      "imageUrl": "assets/images/categories/accessories.webp",
       "images": [
-        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80"
+        "assets/images/categories/accessories.webp"
       ],
       "inStock": true,
       "badge": "Limited",
@@ -444,9 +444,9 @@
       "rating": 4.6,
       "reviewCount": 218,
       "categoryId": "electronics",
-      "imageUrl": "https://images.unsplash.com/photo-1511499271651-073325718d90?w=600&q=80",
+      "imageUrl": "assets/images/categories/audio.webp",
       "images": [
-        "https://images.unsplash.com/photo-1511499271651-073325718d90?w=800&q=80"
+        "assets/images/categories/audio.webp"
       ],
       "inStock": true,
       "badge": "Trending",
@@ -478,10 +478,9 @@
       "rating": 4.7,
       "reviewCount": 534,
       "categoryId": "electronics",
-      "imageUrl": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&q=80",
+      "imageUrl": "assets/images/products/prod_001_2.webp",
       "images": [
-        "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=800&q=80",
-        "https://images.unsplash.com/photo-1504274066651-8d31a536b11a?w=800&q=80"
+        "assets/images/products/prod_001_2.webp"
       ],
       "inStock": true,
       "badge": "Best Seller",
@@ -512,10 +511,9 @@
       "rating": 4.5,
       "reviewCount": 147,
       "categoryId": "electronics",
-      "imageUrl": "https://images.unsplash.com/photo-1616858718109-1681edcd2dfa?w=600&q=80",
+      "imageUrl": "assets/images/categories/electronics.webp",
       "images": [
-        "https://images.unsplash.com/photo-1616858718109-1681edcd2dfa?w=800&q=80",
-        "https://images.unsplash.com/photo-1484506399805-c273b8e91dce?w=800&q=80"
+        "assets/images/categories/electronics.webp"
       ],
       "inStock": true,
       "badge": "23% Off",
@@ -546,9 +544,9 @@
       "rating": 4.8,
       "reviewCount": 312,
       "categoryId": "electronics",
-      "imageUrl": "https://images.unsplash.com/photo-1618176729090-253077a8f948?w=600&q=80",
+      "imageUrl": "assets/images/products/prod_002_3.webp",
       "images": [
-        "https://images.unsplash.com/photo-1618176729090-253077a8f948?w=800&q=80"
+        "assets/images/products/prod_002_3.webp"
       ],
       "inStock": true,
       "badge": "Top Rated",
@@ -579,9 +577,9 @@
       "rating": 4.6,
       "reviewCount": 429,
       "categoryId": "electronics",
-      "imageUrl": "https://images.unsplash.com/photo-1599708413980-a4310602be62?w=600&q=80",
+      "imageUrl": "assets/images/categories/mobiles.webp",
       "images": [
-        "https://images.unsplash.com/photo-1599708413980-a4310602be62?w=800&q=80"
+        "assets/images/categories/mobiles.webp"
       ],
       "inStock": true,
       "badge": null,
@@ -612,9 +610,9 @@
       "rating": 4.9,
       "reviewCount": 186,
       "categoryId": "electronics",
-      "imageUrl": "https://images.unsplash.com/photo-1648737966636-2fc3a5fffc8a?w=600&q=80",
+      "imageUrl": "assets/images/categories/laptops.webp",
       "images": [
-        "https://images.unsplash.com/photo-1648737966636-2fc3a5fffc8a?w=800&q=80"
+        "assets/images/categories/laptops.webp"
       ],
       "inStock": true,
       "badge": "New",
@@ -633,6 +631,2043 @@
         "Battery": "8000 mAh",
         "Connectivity": "Wi-Fi 6, Bluetooth 5.3, USB-C"
       }
+    },
+    {
+      "id": "prod_015",
+      "title": "Polarized Aviator Sunglasses",
+      "description": "Lightweight metal-frame sunglasses with UV400 polarized lenses for sharp outdoor clarity and all-day comfort.",
+      "price": 1199,
+      "originalPrice": 1999,
+      "rating": 4.6,
+      "reviewCount": 312,
+      "categoryId": "accessories",
+      "imageUrl": "assets/images/categories/accessories.webp",
+      "images": [
+        "assets/images/categories/accessories.webp"
+      ],
+      "inStock": true,
+      "badge": "40% Off",
+      "brand": "Solara",
+      "sku": "TC-ACC-015",
+      "highlights": [
+        "UV400 Polarized lenses",
+        "Ultra-light titanium-alloy frame",
+        "Soft microfibre pouch included"
+      ],
+      "specifications": {
+        "Lens Material": "Polycarbonate",
+        "Frame": "Gunmetal Alloy",
+        "Protection": "100% UVA/UVB"
+      },
+      "warranty": "1 Year Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_016",
+      "title": "Minimalist Analog Leather Watch",
+      "description": "Timeless brushed steel dial paired with a supple tan genuine leather strap for office and weekend wear.",
+      "price": 2499,
+      "originalPrice": 3999,
+      "rating": 4.7,
+      "reviewCount": 428,
+      "categoryId": "watches",
+      "imageUrl": "assets/images/categories/watches.webp",
+      "images": [
+        "assets/images/categories/watches.webp"
+      ],
+      "inStock": true,
+      "badge": "Best Seller",
+      "brand": "ChronoCraft",
+      "sku": "TC-WAT-016",
+      "highlights": [
+        "Japanese quartz movement",
+        "5 ATM water resistant",
+        "Scratch-resistant mineral glass"
+      ],
+      "specifications": {
+        "Dial Size": "40 mm",
+        "Strap": "Genuine Leather",
+        "Movement": "Quartz"
+      },
+      "warranty": "2 Year Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_017",
+      "title": "ProGrip Non-Slip Yoga Mat (6mm)",
+      "description": "High-density eco-friendly TPE mat with laser-etched alignment lines for stable yoga, pilates, and stretching.",
+      "price": 899,
+      "originalPrice": 1499,
+      "rating": 4.6,
+      "reviewCount": 256,
+      "categoryId": "sports",
+      "imageUrl": "assets/images/categories/sports.webp",
+      "images": [
+        "assets/images/categories/sports.webp"
+      ],
+      "inStock": true,
+      "badge": "Top Rated",
+      "brand": "FlexCore",
+      "sku": "TC-SPT-017",
+      "highlights": [
+        "6mm joint cushioning",
+        "Sweat-proof dual texture grip",
+        "Carry strap included"
+      ],
+      "specifications": {
+        "Dimensions": "183 x 61 cm",
+        "Thickness": "6 mm",
+        "Material": "Eco TPE"
+      },
+      "warranty": "6 Months Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_018",
+      "title": "Urban Travel Canvas Backpack",
+      "description": "Water-resistant 24L everyday backpack with padded 15.6-inch laptop sleeve, quick-access pockets, and luggage strap.",
+      "price": 1799,
+      "originalPrice": 2899,
+      "rating": 4.8,
+      "reviewCount": 519,
+      "categoryId": "accessories",
+      "imageUrl": "assets/images/categories/fashion.webp",
+      "images": [
+        "assets/images/categories/fashion.webp"
+      ],
+      "inStock": true,
+      "badge": "Best Seller",
+      "brand": "NomadPack",
+      "sku": "TC-ACC-018",
+      "highlights": [
+        "Fits up to 15.6-inch laptops",
+        "Water-resistant coated canvas",
+        "Breathable ergonomic back panel"
+      ],
+      "specifications": {
+        "Capacity": "24 Liters",
+        "Material": "Waxed Canvas",
+        "Weight": "780 g"
+      },
+      "warranty": "1 Year Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_019",
+      "title": "Insulated Stainless Steel Bottle 1L",
+      "description": "Double-wall vacuum insulated flask keeps drinks ice-cold for 24 hours or piping hot for 12 hours without condensation.",
+      "price": 699,
+      "originalPrice": 1199,
+      "rating": 4.7,
+      "reviewCount": 642,
+      "categoryId": "kitchen",
+      "imageUrl": "assets/images/categories/kitchen.webp",
+      "images": [
+        "assets/images/categories/kitchen.webp"
+      ],
+      "inStock": true,
+      "badge": "42% Off",
+      "brand": "HydroPeak",
+      "sku": "TC-KIT-019",
+      "highlights": [
+        "Food-grade 18/8 stainless steel",
+        "BPA-free leakproof cap",
+        "Powder-coated matte finish"
+      ],
+      "specifications": {
+        "Capacity": "1000 ml",
+        "Cold Retention": "24 hrs",
+        "Hot Retention": "12 hrs"
+      },
+      "warranty": "1 Year Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_020",
+      "title": "Botanical Glow Skincare Serum",
+      "description": "Lightweight Vitamin C and Hyaluronic Acid facial serum designed to brighten dull skin and lock in daily hydration.",
+      "price": 749,
+      "originalPrice": 1299,
+      "rating": 4.5,
+      "reviewCount": 389,
+      "categoryId": "beauty",
+      "imageUrl": "assets/images/categories/beauty.webp",
+      "images": [
+        "assets/images/categories/beauty.webp"
+      ],
+      "inStock": true,
+      "badge": "New",
+      "brand": "LumaCare",
+      "sku": "TC-BTY-020",
+      "highlights": [
+        "10% stabilized Vitamin C",
+        "Dermatologically tested",
+        "Fragrance and paraben free"
+      ],
+      "specifications": {
+        "Volume": "30 ml",
+        "Skin Type": "All Skin Types",
+        "Form": "Dropper Serum"
+      },
+      "warranty": "No Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_021",
+      "title": "AirLite Knit Training Shoes",
+      "description": "Ultra-breathable engineered mesh upper with responsive foam cushioning built for running, gym workouts, and daily steps.",
+      "price": 2199,
+      "originalPrice": 3699,
+      "rating": 4.6,
+      "reviewCount": 471,
+      "categoryId": "footwear",
+      "imageUrl": "assets/images/categories/footwear.webp",
+      "images": [
+        "assets/images/categories/footwear.webp"
+      ],
+      "inStock": true,
+      "badge": "Trending",
+      "brand": "StrideX",
+      "sku": "TC-FTW-021",
+      "highlights": [
+        "Featherweight knit upper",
+        "Shock-absorbing EVA sole",
+        "Slip-resistant rubber tread"
+      ],
+      "specifications": {
+        "Upper": "Mesh Knit",
+        "Sole": "EVA + Rubber",
+        "Closure": "Lace-Up"
+      },
+      "warranty": "6 Months Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_022",
+      "title": "UltraBook Aluminum Laptop Stand",
+      "description": "Precision CNC-machined aluminum riser lifts your screen to ergonomic eye level while improving airflow and desk space.",
+      "price": 1299,
+      "originalPrice": 2199,
+      "rating": 4.8,
+      "reviewCount": 334,
+      "categoryId": "laptops",
+      "imageUrl": "assets/images/categories/laptops.webp",
+      "images": [
+        "assets/images/categories/laptops.webp"
+      ],
+      "inStock": true,
+      "badge": "Best Seller",
+      "brand": "DeskZen",
+      "sku": "TC-LAP-022",
+      "highlights": [
+        "Supports 10 to 17-inch laptops",
+        "Anti-slip silicone pads",
+        "Cable management cutout"
+      ],
+      "specifications": {
+        "Material": "Anodized Aluminum",
+        "Max Load": "6 kg",
+        "Finish": "Space Silver"
+      },
+      "warranty": "1 Year Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_023",
+      "title": "Wireless Pro Gaming Controller",
+      "description": "Dual-vibration ergonomic controller with low-latency Bluetooth 5.2, Hall-effect thumbsticks, and 20-hour battery life.",
+      "price": 2799,
+      "originalPrice": 4499,
+      "rating": 4.7,
+      "reviewCount": 288,
+      "categoryId": "gaming",
+      "imageUrl": "assets/images/categories/gaming.webp",
+      "images": [
+        "assets/images/categories/gaming.webp"
+      ],
+      "inStock": true,
+      "badge": "Hot Deal",
+      "brand": "PulsePlay",
+      "sku": "TC-GAM-023",
+      "highlights": [
+        "Multi-platform PC & Android",
+        "Hall-effect drift-free sticks",
+        "USB-C fast charging"
+      ],
+      "specifications": {
+        "Connectivity": "Bluetooth 5.2 / USB-C",
+        "Battery": "20 hrs",
+        "Weight": "240 g"
+      },
+      "warranty": "1 Year Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
+    },
+    {
+      "id": "prod_024",
+      "title": "Ceramic Matte Espresso Cup Set",
+      "description": "Hand-glazed stoneware espresso cups with matching saucers, microwave safe and designed for warm cafe mornings at home.",
+      "price": 999,
+      "originalPrice": 1599,
+      "rating": 4.9,
+      "reviewCount": 194,
+      "categoryId": "home",
+      "imageUrl": "assets/images/categories/home.webp",
+      "images": [
+        "assets/images/categories/home.webp"
+      ],
+      "inStock": true,
+      "badge": "New",
+      "brand": "ClayHaus",
+      "sku": "TC-HOM-024",
+      "highlights": [
+        "Set of 4 cups & saucers",
+        "Lead-free matte ceramic glaze",
+        "Dishwasher & microwave safe"
+      ],
+      "specifications": {
+        "Capacity": "120 ml each",
+        "Material": "Stoneware",
+        "Pieces": "8 (4+4)"
+      },
+      "warranty": "No Warranty",
+      "deliveryInfo": "Free Delivery in 2-4 days",
+      "returnPolicy": "7 Days Replacement"
     }
-  ]
+  ],
+  "widgets": {
+    "W1": {
+      "position": "W1",
+      "title": "New Year Offer",
+      "description": "Fresh festive discounts handpicked for you",
+      "widgetType": "product_grid",
+      "items": [
+        {
+          "id": "prod_020",
+          "title": "Botanical Glow Skincare Serum",
+          "description": "Lightweight Vitamin C and Hyaluronic Acid facial serum designed to brighten dull skin and lock in daily hydration.",
+          "price": 749,
+          "originalPrice": 1299,
+          "rating": 4.5,
+          "reviewCount": 389,
+          "categoryId": "beauty",
+          "imageUrl": "assets/images/categories/beauty.webp",
+          "images": [
+            "assets/images/categories/beauty.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "brand": "LumaCare",
+          "sku": "TC-BTY-020",
+          "highlights": [
+            "10% stabilized Vitamin C",
+            "Dermatologically tested",
+            "Fragrance and paraben free"
+          ],
+          "specifications": {
+            "Volume": "30 ml",
+            "Skin Type": "All Skin Types",
+            "Form": "Dropper Serum"
+          },
+          "warranty": "No Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_019",
+          "title": "Insulated Stainless Steel Bottle 1L",
+          "description": "Double-wall vacuum insulated flask keeps drinks ice-cold for 24 hours or piping hot for 12 hours without condensation.",
+          "price": 699,
+          "originalPrice": 1199,
+          "rating": 4.7,
+          "reviewCount": 642,
+          "categoryId": "kitchen",
+          "imageUrl": "assets/images/categories/kitchen.webp",
+          "images": [
+            "assets/images/categories/kitchen.webp"
+          ],
+          "inStock": true,
+          "badge": "42% Off",
+          "brand": "HydroPeak",
+          "sku": "TC-KIT-019",
+          "highlights": [
+            "Food-grade 18/8 stainless steel",
+            "BPA-free leakproof cap",
+            "Powder-coated matte finish"
+          ],
+          "specifications": {
+            "Capacity": "1000 ml",
+            "Cold Retention": "24 hrs",
+            "Hot Retention": "12 hrs"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_022",
+          "title": "UltraBook Aluminum Laptop Stand",
+          "description": "Precision CNC-machined aluminum riser lifts your screen to ergonomic eye level while improving airflow and desk space.",
+          "price": 1299,
+          "originalPrice": 2199,
+          "rating": 4.8,
+          "reviewCount": 334,
+          "categoryId": "laptops",
+          "imageUrl": "assets/images/categories/laptops.webp",
+          "images": [
+            "assets/images/categories/laptops.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "brand": "DeskZen",
+          "sku": "TC-LAP-022",
+          "highlights": [
+            "Supports 10 to 17-inch laptops",
+            "Anti-slip silicone pads",
+            "Cable management cutout"
+          ],
+          "specifications": {
+            "Material": "Anodized Aluminum",
+            "Max Load": "6 kg",
+            "Finish": "Space Silver"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_021",
+          "title": "AirLite Knit Training Shoes",
+          "description": "Ultra-breathable engineered mesh upper with responsive foam cushioning built for running, gym workouts, and daily steps.",
+          "price": 2199,
+          "originalPrice": 3699,
+          "rating": 4.6,
+          "reviewCount": 471,
+          "categoryId": "footwear",
+          "imageUrl": "assets/images/categories/footwear.webp",
+          "images": [
+            "assets/images/categories/footwear.webp"
+          ],
+          "inStock": true,
+          "badge": "Trending",
+          "brand": "StrideX",
+          "sku": "TC-FTW-021",
+          "highlights": [
+            "Featherweight knit upper",
+            "Shock-absorbing EVA sole",
+            "Slip-resistant rubber tread"
+          ],
+          "specifications": {
+            "Upper": "Mesh Knit",
+            "Sole": "EVA + Rubber",
+            "Closure": "Lace-Up"
+          },
+          "warranty": "6 Months Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_017",
+          "title": "ProGrip Non-Slip Yoga Mat (6mm)",
+          "description": "High-density eco-friendly TPE mat with laser-etched alignment lines for stable yoga, pilates, and stretching.",
+          "price": 899,
+          "originalPrice": 1499,
+          "rating": 4.6,
+          "reviewCount": 256,
+          "categoryId": "sports",
+          "imageUrl": "assets/images/categories/sports.webp",
+          "images": [
+            "assets/images/categories/sports.webp"
+          ],
+          "inStock": true,
+          "badge": "Top Rated",
+          "brand": "FlexCore",
+          "sku": "TC-SPT-017",
+          "highlights": [
+            "6mm joint cushioning",
+            "Sweat-proof dual texture grip",
+            "Carry strap included"
+          ],
+          "specifications": {
+            "Dimensions": "183 x 61 cm",
+            "Thickness": "6 mm",
+            "Material": "Eco TPE"
+          },
+          "warranty": "6 Months Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_015",
+          "title": "Polarized Aviator Sunglasses",
+          "description": "Lightweight metal-frame sunglasses with UV400 polarized lenses for sharp outdoor clarity and all-day comfort.",
+          "price": 1199,
+          "originalPrice": 1999,
+          "rating": 4.6,
+          "reviewCount": 312,
+          "categoryId": "accessories",
+          "imageUrl": "assets/images/categories/accessories.webp",
+          "images": [
+            "assets/images/categories/accessories.webp"
+          ],
+          "inStock": true,
+          "badge": "40% Off",
+          "brand": "Solara",
+          "sku": "TC-ACC-015",
+          "highlights": [
+            "UV400 Polarized lenses",
+            "Ultra-light titanium-alloy frame",
+            "Soft microfibre pouch included"
+          ],
+          "specifications": {
+            "Lens Material": "Polycarbonate",
+            "Frame": "Gunmetal Alloy",
+            "Protection": "100% UVA/UVB"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_018",
+          "title": "Urban Travel Canvas Backpack",
+          "description": "Water-resistant 24L everyday backpack with padded 15.6-inch laptop sleeve, quick-access pockets, and luggage strap.",
+          "price": 1799,
+          "originalPrice": 2899,
+          "rating": 4.8,
+          "reviewCount": 519,
+          "categoryId": "accessories",
+          "imageUrl": "assets/images/categories/fashion.webp",
+          "images": [
+            "assets/images/categories/fashion.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "brand": "NomadPack",
+          "sku": "TC-ACC-018",
+          "highlights": [
+            "Fits up to 15.6-inch laptops",
+            "Water-resistant coated canvas",
+            "Breathable ergonomic back panel"
+          ],
+          "specifications": {
+            "Capacity": "24 Liters",
+            "Material": "Waxed Canvas",
+            "Weight": "780 g"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_023",
+          "title": "Wireless Pro Gaming Controller",
+          "description": "Dual-vibration ergonomic controller with low-latency Bluetooth 5.2, Hall-effect thumbsticks, and 20-hour battery life.",
+          "price": 2799,
+          "originalPrice": 4499,
+          "rating": 4.7,
+          "reviewCount": 288,
+          "categoryId": "gaming",
+          "imageUrl": "assets/images/categories/gaming.webp",
+          "images": [
+            "assets/images/categories/gaming.webp"
+          ],
+          "inStock": true,
+          "badge": "Hot Deal",
+          "brand": "PulsePlay",
+          "sku": "TC-GAM-023",
+          "highlights": [
+            "Multi-platform PC & Android",
+            "Hall-effect drift-free sticks",
+            "USB-C fast charging"
+          ],
+          "specifications": {
+            "Connectivity": "Bluetooth 5.2 / USB-C",
+            "Battery": "20 hrs",
+            "Weight": "240 g"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        }
+      ]
+    },
+    "W2": {
+      "position": "W2",
+      "title": "Best Selling Deals",
+      "description": "Customer favorites flying off the shelves",
+      "widgetType": "product",
+      "items": [
+        {
+          "id": "prod_010",
+          "brand": "SonicPulse",
+          "sku": "TC-EL-010",
+          "title": "AeroPods Pro ANC True Wireless Earbuds",
+          "description": "Lightweight in-ear TWS earbuds featuring adaptive noise cancellation, quad-mic ENC calling, low-latency gaming mode, and wireless charging case.",
+          "price": 2999,
+          "originalPrice": 4299,
+          "rating": 4.7,
+          "reviewCount": 534,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_001_2.webp",
+          "images": [
+            "assets/images/products/prod_001_2.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Active Noise Cancellation up to 35dB",
+            "32 hours total playback with charging case",
+            "Quad-mic AI environmental noise reduction for calls",
+            "IPX5 sweat-resistant & Qi wireless charging"
+          ],
+          "specifications": {
+            "Driver Size": "11mm Titanium-Coated",
+            "Playback Time": "7 Hrs (32 Hrs with case)",
+            "Water Resistance": "IPX5",
+            "Latency": "45ms Low-Latency Mode"
+          }
+        },
+        {
+          "id": "prod_016",
+          "title": "Minimalist Analog Leather Watch",
+          "description": "Timeless brushed steel dial paired with a supple tan genuine leather strap for office and weekend wear.",
+          "price": 2499,
+          "originalPrice": 3999,
+          "rating": 4.7,
+          "reviewCount": 428,
+          "categoryId": "watches",
+          "imageUrl": "assets/images/categories/watches.webp",
+          "images": [
+            "assets/images/categories/watches.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "brand": "ChronoCraft",
+          "sku": "TC-WAT-016",
+          "highlights": [
+            "Japanese quartz movement",
+            "5 ATM water resistant",
+            "Scratch-resistant mineral glass"
+          ],
+          "specifications": {
+            "Dial Size": "40 mm",
+            "Strap": "Genuine Leather",
+            "Movement": "Quartz"
+          },
+          "warranty": "2 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_001",
+          "brand": "SonicPulse",
+          "sku": "TC-EL-001",
+          "title": "Wireless Noise-Cancelling Headphones",
+          "description": "Studio-grade active noise cancellation with 40-hour battery life, plush memory-foam ear cushions, and multipoint Bluetooth 5.3 connectivity.",
+          "price": 4999,
+          "originalPrice": 6999,
+          "rating": 4.8,
+          "reviewCount": 342,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_001_1.webp",
+          "images": [
+            "assets/images/products/prod_001_1.webp",
+            "assets/images/products/prod_001_2.webp",
+            "assets/images/products/prod_001_3.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Hybrid Active Noise Cancellation up to 42dB",
+            "40 hours playback with fast USB-C charging",
+            "Multipoint Bluetooth 5.3 for dual-device pairing",
+            "Memory-foam ear cups for all-day comfort"
+          ],
+          "specifications": {
+            "Driver Size": "40mm Dynamic",
+            "Bluetooth": "v5.3 (10m range)",
+            "Battery Life": "40 Hours",
+            "Weight": "254 g",
+            "In the Box": "Headphones, USB-C Cable, Audio Cable, Pouch"
+          }
+        },
+        {
+          "id": "prod_013",
+          "brand": "ChargePro",
+          "sku": "TC-EL-013",
+          "title": "PowerVault 20000mAh 30W Fast Power Bank",
+          "description": "High-capacity slim portable charger with 30W USB-C Power Delivery, dual USB-A outputs, digital percentage display, and multi-layer safety protection.",
+          "price": 1999,
+          "originalPrice": 2699,
+          "rating": 4.6,
+          "reviewCount": 429,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/categories/mobiles.webp",
+          "images": [
+            "assets/images/categories/mobiles.webp"
+          ],
+          "inStock": true,
+          "badge": null,
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery in 2-3 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "20,000mAh lithium-polymer airline-safe battery",
+            "30W two-way USB-C PD fast charging",
+            "Charge 3 devices simultaneously",
+            "Built-in LED battery percentage readout"
+          ],
+          "specifications": {
+            "Capacity": "20,000 mAh (74Wh)",
+            "Input / Output": "USB-C PD 30W + 2x USB-A QC 3.0",
+            "Safety": "Over-charge, Short-Circuit & Thermal Guard",
+            "Weight": "345 g"
+          }
+        },
+        {
+          "id": "prod_004",
+          "brand": "PureThread",
+          "sku": "TC-FA-004",
+          "title": "Organic Cotton Everyday Hoodie",
+          "description": "Heavyweight 400gsm brushed organic cotton fleece with a relaxed tailored fit and double-lined hood for year-round comfort.",
+          "price": 1499,
+          "originalPrice": 1999,
+          "rating": 4.9,
+          "reviewCount": 412,
+          "categoryId": "fashion",
+          "imageUrl": "assets/images/products/prod_004_1.webp",
+          "images": [
+            "assets/images/products/prod_004_1.webp",
+            "assets/images/products/prod_004_2.webp",
+            "assets/images/products/prod_004_3.webp"
+          ],
+          "inStock": true,
+          "badge": "Top Rated",
+          "warranty": "Quality Assured",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "10 Days Easy Return & Exchange",
+          "highlights": [
+            "100% GOTS-certified brushed organic cotton",
+            "400gsm heavyweight warmth with breathable feel",
+            "Pre-shrunk fabric with reinforced ribbed cuffs",
+            "Front kangaroo pocket with hidden phone sleeve"
+          ],
+          "specifications": {
+            "Fabric": "100% Organic Cotton Fleece (400gsm)",
+            "Fit": "Relaxed Regular Fit",
+            "Care": "Machine Wash Cold",
+            "Origin": "Made in India"
+          }
+        },
+        {
+          "id": "prod_012",
+          "brand": "KeyCraft",
+          "sku": "TC-EL-012",
+          "title": "GlidePro Ergonomic Wireless Mouse",
+          "description": "Precision multi-device wireless mouse with silent tactile clicks, sculpted thumb rest, adjustable 4000 DPI sensor, and 90-day rechargeable battery.",
+          "price": 1299,
+          "originalPrice": 1799,
+          "rating": 4.8,
+          "reviewCount": 312,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_002_3.webp",
+          "images": [
+            "assets/images/products/prod_002_3.webp"
+          ],
+          "inStock": true,
+          "badge": "Top Rated",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Connect up to 3 devices (2x Bluetooth + 2.4GHz)",
+            "Whisper-quiet switches for office & study",
+            "Adjustable DPI: 800 / 1600 / 2400 / 4000",
+            "USB-C quick charge gives 1 week use in 5 mins"
+          ],
+          "specifications": {
+            "Sensor": "High-Precision Optical (4000 DPI)",
+            "Buttons": "6 Programmable Buttons",
+            "Weight": "98 g",
+            "Compatibility": "Windows, macOS, Linux, iPadOS"
+          }
+        },
+        {
+          "id": "prod_007",
+          "brand": "BrewCraft",
+          "sku": "TC-HM-007",
+          "title": "Pour-Over Glass Coffee Maker",
+          "description": "Borosilicate glass carafe with a precision stainless-steel micro-filter for clean, aromatic coffee without paper waste.",
+          "price": 1299,
+          "originalPrice": 1699,
+          "rating": 4.8,
+          "reviewCount": 276,
+          "categoryId": "home",
+          "imageUrl": "assets/images/categories/kitchen.webp",
+          "images": [
+            "assets/images/categories/kitchen.webp"
+          ],
+          "inStock": true,
+          "badge": "Popular",
+          "warranty": "6 Months Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Heat-resistant borosilicate glass carafe (600ml)",
+            "Reusable dual-layer stainless-steel mesh filter",
+            "Cool-touch silicone collar for safe pouring",
+            "Dishwasher safe and zero paper filter waste"
+          ],
+          "specifications": {
+            "Capacity": "600 ml (4 Cups)",
+            "Material": "Borosilicate Glass + 304 Steel",
+            "Filter": "Reusable Stainless Micro-Mesh",
+            "Dishwasher Safe": "Yes"
+          }
+        },
+        {
+          "id": "prod_009",
+          "brand": "SonicPulse",
+          "sku": "TC-EL-009",
+          "title": "BassBoom Portable Bluetooth Speaker",
+          "description": "Compact 20W wireless speaker with 360-degree stereo sound, deep passive bass radiators, IPX7 waterproofing, and 18-hour battery life.",
+          "price": 2499,
+          "originalPrice": 3499,
+          "rating": 4.6,
+          "reviewCount": 218,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/categories/audio.webp",
+          "images": [
+            "assets/images/categories/audio.webp"
+          ],
+          "inStock": true,
+          "badge": "Trending",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "20W RMS output with dual bass radiators",
+            "IPX7 waterproof & dust-resistant fabric body",
+            "Up to 18 hours playback on a single charge",
+            "Stereo pairing support with Bluetooth 5.3"
+          ],
+          "specifications": {
+            "Output Power": "20W RMS",
+            "Bluetooth": "v5.3 (15m range)",
+            "Water Resistance": "IPX7",
+            "Battery Life": "18 Hours",
+            "Charging Port": "USB-C Fast Charge"
+          }
+        }
+      ]
+    },
+    "W3": {
+      "position": "W3",
+      "title": "Top Picked Categories",
+      "description": "Explore popular departments",
+      "widgetType": "category",
+      "items": [
+        {
+          "id": "electronics",
+          "name": "Electronics",
+          "icon": "devices",
+          "imageUrl": "assets/images/categories/electronics.webp"
+        },
+        {
+          "id": "fashion",
+          "name": "Fashion",
+          "icon": "checkroom",
+          "imageUrl": "assets/images/categories/fashion.webp"
+        },
+        {
+          "id": "home",
+          "name": "Home & Living",
+          "icon": "chair",
+          "imageUrl": "assets/images/categories/home.webp"
+        },
+        {
+          "id": "accessories",
+          "name": "Accessories",
+          "icon": "watch",
+          "imageUrl": "assets/images/categories/accessories.webp"
+        },
+        {
+          "id": "beauty",
+          "name": "Beauty",
+          "icon": "spa",
+          "imageUrl": "assets/images/categories/beauty.webp"
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "icon": "sports_soccer",
+          "imageUrl": "assets/images/categories/sports.webp"
+        },
+        {
+          "id": "books",
+          "name": "Books",
+          "icon": "menu_book",
+          "imageUrl": "assets/images/categories/books.webp"
+        },
+        {
+          "id": "groceries",
+          "name": "Groceries",
+          "icon": "local_grocery_store",
+          "imageUrl": "assets/images/categories/groceries.webp"
+        }
+      ]
+    },
+    "W4": {
+      "position": "W4",
+      "title": "Trending Products",
+      "description": "Popular picks shoppers are loving right now",
+      "widgetType": "product",
+      "items": [
+        {
+          "id": "prod_008",
+          "brand": "ArtisanHide",
+          "sku": "TC-AC-008",
+          "title": "Full-Grain Leather Tote Bag",
+          "description": "Handcrafted vegetable-tanned leather tote with padded 15-inch laptop sleeve, interior zip pocket, and solid brass hardware.",
+          "price": 3999,
+          "originalPrice": 4999,
+          "rating": 4.9,
+          "reviewCount": 128,
+          "categoryId": "accessories",
+          "imageUrl": "assets/images/categories/accessories.webp",
+          "images": [
+            "assets/images/categories/accessories.webp"
+          ],
+          "inStock": true,
+          "badge": "Limited",
+          "warranty": "2 Years Leather Craft Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "10 Days Easy Return",
+          "highlights": [
+            "100% genuine full-grain vegetable-tanned leather",
+            "Padded compartment fits up to 15-inch laptops",
+            "Solid antique brass zippers and reinforced straps",
+            "Multiple organizer pockets for daily essentials"
+          ],
+          "specifications": {
+            "Material": "Full-Grain Cowhide Leather",
+            "Laptop Fit": "Up to 15.6 inches",
+            "Dimensions": "38 cm x 30 cm x 13 cm",
+            "Hardware": "Solid Brass"
+          }
+        },
+        {
+          "id": "prod_014",
+          "brand": "NovaTech",
+          "sku": "TC-EL-014",
+          "title": "NovaPad Air 11\" 128GB Wi-Fi Tablet",
+          "description": "Ultra-slim aluminum tablet with a vivid 2K 90Hz display, quad Dolby Atmos speakers, all-day 8000mAh battery, and stylus support for work and play.",
+          "price": 24999,
+          "originalPrice": 29999,
+          "rating": 4.9,
+          "reviewCount": 186,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/categories/laptops.webp",
+          "images": [
+            "assets/images/categories/laptops.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Service Center Replacement",
+          "highlights": [
+            "11-inch 2K IPS display with 90Hz refresh rate",
+            "Quad stereo speakers tuned for Dolby Atmos",
+            "8000mAh battery with 33W fast USB-C charging",
+            "Slim 6.9mm anodized aluminum unibody"
+          ],
+          "specifications": {
+            "Display": "11\" 2K (2000 x 1200) 90Hz",
+            "Memory / Storage": "8GB RAM / 128GB Storage",
+            "Battery": "8000 mAh",
+            "Connectivity": "Wi-Fi 6, Bluetooth 5.3, USB-C"
+          }
+        },
+        {
+          "id": "prod_024",
+          "title": "Ceramic Matte Espresso Cup Set",
+          "description": "Hand-glazed stoneware espresso cups with matching saucers, microwave safe and designed for warm cafe mornings at home.",
+          "price": 999,
+          "originalPrice": 1599,
+          "rating": 4.9,
+          "reviewCount": 194,
+          "categoryId": "home",
+          "imageUrl": "assets/images/categories/home.webp",
+          "images": [
+            "assets/images/categories/home.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "brand": "ClayHaus",
+          "sku": "TC-HOM-024",
+          "highlights": [
+            "Set of 4 cups & saucers",
+            "Lead-free matte ceramic glaze",
+            "Dishwasher & microwave safe"
+          ],
+          "specifications": {
+            "Capacity": "120 ml each",
+            "Material": "Stoneware",
+            "Pieces": "8 (4+4)"
+          },
+          "warranty": "No Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_002",
+          "brand": "KeyCraft",
+          "sku": "TC-EL-002",
+          "title": "Minimalist Mechanical Keyboard",
+          "description": "Compact 75% wireless mechanical keyboard with hot-swappable tactile switches, aluminum frame, and PBT keycaps for effortless typing.",
+          "price": 3499,
+          "originalPrice": 4499,
+          "rating": 4.7,
+          "reviewCount": 189,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_002_1.webp",
+          "images": [
+            "assets/images/products/prod_002_1.webp",
+            "assets/images/products/prod_002_3.webp"
+          ],
+          "inStock": true,
+          "badge": "20% Off",
+          "warranty": "1 Year Manufacturer Warranty",
+          "deliveryInfo": "Free Delivery in 2-3 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "75% compact layout with aluminum top frame",
+            "Hot-swappable tactile mechanical switches",
+            "Tri-mode connectivity: Bluetooth, 2.4GHz & USB-C",
+            "Double-shot PBT keycaps with white backlight"
+          ],
+          "specifications": {
+            "Layout": "84 Keys (75%)",
+            "Switch Type": "Tactile Brown (Hot-Swappable)",
+            "Compatibility": "Windows, macOS, Linux, iOS, Android",
+            "Battery": "4000 mAh Rechargeable"
+          }
+        },
+        {
+          "id": "prod_006",
+          "brand": "NordicHome",
+          "sku": "TC-HM-006",
+          "title": "Scandinavian Ceramic Desk Lamp",
+          "description": "Matte ceramic base with warm dimmable LED bulb and braided linen cord, designed to bring calm ambient light to any workspace.",
+          "price": 1899,
+          "originalPrice": null,
+          "rating": 4.7,
+          "reviewCount": 97,
+          "categoryId": "home",
+          "imageUrl": "assets/images/products/prod_006_2.webp",
+          "images": [
+            "assets/images/products/prod_006_2.webp",
+            "assets/images/products/prod_006_3.webp"
+          ],
+          "inStock": true,
+          "badge": null,
+          "warranty": "1 Year Electrical Warranty",
+          "deliveryInfo": "Free Delivery in 3-5 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Hand-glazed matte ceramic base",
+            "3-level touch-dimmable warm LED bulb included",
+            "Soft linen fabric shade reduces eye glare",
+            "1.8m braided fabric power cord with inline switch"
+          ],
+          "specifications": {
+            "Material": "Ceramic Base + Linen Shade",
+            "Bulb Type": "E27 Warm LED (9W Included)",
+            "Dimensions": "22 cm x 34 cm",
+            "Voltage": "220-240V AC"
+          }
+        },
+        {
+          "id": "prod_003",
+          "brand": "FitPulse",
+          "sku": "TC-AC-003",
+          "title": "Smart Fitness Watch Pro",
+          "description": "AMOLED always-on display with heart-rate, SpO2, GPS tracking, and 14-day battery life in a lightweight titanium case.",
+          "price": 5999,
+          "originalPrice": null,
+          "rating": 4.6,
+          "reviewCount": 215,
+          "categoryId": "accessories",
+          "imageUrl": "assets/images/products/prod_003_1.webp",
+          "images": [
+            "assets/images/products/prod_003_1.webp",
+            "assets/images/products/prod_003_2.webp",
+            "assets/images/products/prod_003_3.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "1.43-inch AMOLED Always-On HD Display",
+            "Built-in GPS, 24/7 Heart Rate & SpO2 monitoring",
+            "Up to 14 days battery on a single charge",
+            "5ATM water resistance for swimming & workouts"
+          ],
+          "specifications": {
+            "Display": "1.43\" AMOLED (466 x 466)",
+            "Case Material": "Titanium Alloy",
+            "Water Resistance": "5ATM (50m)",
+            "Sensors": "Optical HR, SpO2, Accelerometer, GPS"
+          }
+        },
+        {
+          "id": "prod_005",
+          "brand": "StrideAir",
+          "sku": "TC-FA-005",
+          "title": "Classic Running Sneakers",
+          "description": "Breathable knit upper paired with responsive dual-density cushioning and high-traction rubber outsole for daily miles.",
+          "price": 2499,
+          "originalPrice": 3299,
+          "rating": 4.5,
+          "reviewCount": 164,
+          "categoryId": "fashion",
+          "imageUrl": "assets/images/categories/footwear.webp",
+          "images": [
+            "assets/images/categories/footwear.webp"
+          ],
+          "inStock": true,
+          "badge": null,
+          "warranty": "6 Months Sole Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "10 Days Easy Return & Exchange",
+          "highlights": [
+            "Engineered breathable mesh upper",
+            "Dual-density EVA midsole for shock absorption",
+            "High-grip rubber outsole for wet & dry surfaces",
+            "Removable cushioned OrthoLite insole"
+          ],
+          "specifications": {
+            "Upper": "Breathable Knit Mesh",
+            "Sole": "EVA + High-Traction Rubber",
+            "Closure": "Lace-Up",
+            "Weight": "240 g (per shoe)"
+          }
+        },
+        {
+          "id": "prod_011",
+          "brand": "OptiGear",
+          "sku": "TC-EL-011",
+          "title": "TerraCam 4K Waterproof Action Camera",
+          "description": "Capture crisp 4K 60fps video with 6-axis electronic image stabilization, dual color screens, and a rugged waterproof body built for adventure.",
+          "price": 8499,
+          "originalPrice": 10999,
+          "rating": 4.5,
+          "reviewCount": 147,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/categories/electronics.webp",
+          "images": [
+            "assets/images/categories/electronics.webp"
+          ],
+          "inStock": true,
+          "badge": "23% Off",
+          "warranty": "1 Year Manufacturer Warranty",
+          "deliveryInfo": "Free Delivery in 2-3 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "4K 60fps video & 20MP wide-angle still photos",
+            "6-axis gyro stabilization for smooth action shots",
+            "Waterproof up to 10m (30m with included housing)",
+            "Dual IPS displays for easy vlogging & framing"
+          ],
+          "specifications": {
+            "Video Resolution": "4K @ 60fps / 1080p @ 120fps",
+            "Field of View": "170Â° Ultra-Wide",
+            "Storage": "MicroSD up to 256GB",
+            "Battery": "Dual 1350 mAh Batteries Included"
+          }
+        }
+      ]
+    },
+    "W5": {
+      "position": "W5",
+      "title": "Budget Picks Under ₹1,499",
+      "description": "Smart value deals without stretching your wallet",
+      "widgetType": "product_grid",
+      "items": [
+        {
+          "id": "prod_019",
+          "title": "Insulated Stainless Steel Bottle 1L",
+          "description": "Double-wall vacuum insulated flask keeps drinks ice-cold for 24 hours or piping hot for 12 hours without condensation.",
+          "price": 699,
+          "originalPrice": 1199,
+          "rating": 4.7,
+          "reviewCount": 642,
+          "categoryId": "kitchen",
+          "imageUrl": "assets/images/categories/kitchen.webp",
+          "images": [
+            "assets/images/categories/kitchen.webp"
+          ],
+          "inStock": true,
+          "badge": "42% Off",
+          "brand": "HydroPeak",
+          "sku": "TC-KIT-019",
+          "highlights": [
+            "Food-grade 18/8 stainless steel",
+            "BPA-free leakproof cap",
+            "Powder-coated matte finish"
+          ],
+          "specifications": {
+            "Capacity": "1000 ml",
+            "Cold Retention": "24 hrs",
+            "Hot Retention": "12 hrs"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_020",
+          "title": "Botanical Glow Skincare Serum",
+          "description": "Lightweight Vitamin C and Hyaluronic Acid facial serum designed to brighten dull skin and lock in daily hydration.",
+          "price": 749,
+          "originalPrice": 1299,
+          "rating": 4.5,
+          "reviewCount": 389,
+          "categoryId": "beauty",
+          "imageUrl": "assets/images/categories/beauty.webp",
+          "images": [
+            "assets/images/categories/beauty.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "brand": "LumaCare",
+          "sku": "TC-BTY-020",
+          "highlights": [
+            "10% stabilized Vitamin C",
+            "Dermatologically tested",
+            "Fragrance and paraben free"
+          ],
+          "specifications": {
+            "Volume": "30 ml",
+            "Skin Type": "All Skin Types",
+            "Form": "Dropper Serum"
+          },
+          "warranty": "No Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_017",
+          "title": "ProGrip Non-Slip Yoga Mat (6mm)",
+          "description": "High-density eco-friendly TPE mat with laser-etched alignment lines for stable yoga, pilates, and stretching.",
+          "price": 899,
+          "originalPrice": 1499,
+          "rating": 4.6,
+          "reviewCount": 256,
+          "categoryId": "sports",
+          "imageUrl": "assets/images/categories/sports.webp",
+          "images": [
+            "assets/images/categories/sports.webp"
+          ],
+          "inStock": true,
+          "badge": "Top Rated",
+          "brand": "FlexCore",
+          "sku": "TC-SPT-017",
+          "highlights": [
+            "6mm joint cushioning",
+            "Sweat-proof dual texture grip",
+            "Carry strap included"
+          ],
+          "specifications": {
+            "Dimensions": "183 x 61 cm",
+            "Thickness": "6 mm",
+            "Material": "Eco TPE"
+          },
+          "warranty": "6 Months Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_024",
+          "title": "Ceramic Matte Espresso Cup Set",
+          "description": "Hand-glazed stoneware espresso cups with matching saucers, microwave safe and designed for warm cafe mornings at home.",
+          "price": 999,
+          "originalPrice": 1599,
+          "rating": 4.9,
+          "reviewCount": 194,
+          "categoryId": "home",
+          "imageUrl": "assets/images/categories/home.webp",
+          "images": [
+            "assets/images/categories/home.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "brand": "ClayHaus",
+          "sku": "TC-HOM-024",
+          "highlights": [
+            "Set of 4 cups & saucers",
+            "Lead-free matte ceramic glaze",
+            "Dishwasher & microwave safe"
+          ],
+          "specifications": {
+            "Capacity": "120 ml each",
+            "Material": "Stoneware",
+            "Pieces": "8 (4+4)"
+          },
+          "warranty": "No Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_015",
+          "title": "Polarized Aviator Sunglasses",
+          "description": "Lightweight metal-frame sunglasses with UV400 polarized lenses for sharp outdoor clarity and all-day comfort.",
+          "price": 1199,
+          "originalPrice": 1999,
+          "rating": 4.6,
+          "reviewCount": 312,
+          "categoryId": "accessories",
+          "imageUrl": "assets/images/categories/accessories.webp",
+          "images": [
+            "assets/images/categories/accessories.webp"
+          ],
+          "inStock": true,
+          "badge": "40% Off",
+          "brand": "Solara",
+          "sku": "TC-ACC-015",
+          "highlights": [
+            "UV400 Polarized lenses",
+            "Ultra-light titanium-alloy frame",
+            "Soft microfibre pouch included"
+          ],
+          "specifications": {
+            "Lens Material": "Polycarbonate",
+            "Frame": "Gunmetal Alloy",
+            "Protection": "100% UVA/UVB"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_007",
+          "brand": "BrewCraft",
+          "sku": "TC-HM-007",
+          "title": "Pour-Over Glass Coffee Maker",
+          "description": "Borosilicate glass carafe with a precision stainless-steel micro-filter for clean, aromatic coffee without paper waste.",
+          "price": 1299,
+          "originalPrice": 1699,
+          "rating": 4.8,
+          "reviewCount": 276,
+          "categoryId": "home",
+          "imageUrl": "assets/images/categories/kitchen.webp",
+          "images": [
+            "assets/images/categories/kitchen.webp"
+          ],
+          "inStock": true,
+          "badge": "Popular",
+          "warranty": "6 Months Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Heat-resistant borosilicate glass carafe (600ml)",
+            "Reusable dual-layer stainless-steel mesh filter",
+            "Cool-touch silicone collar for safe pouring",
+            "Dishwasher safe and zero paper filter waste"
+          ],
+          "specifications": {
+            "Capacity": "600 ml (4 Cups)",
+            "Material": "Borosilicate Glass + 304 Steel",
+            "Filter": "Reusable Stainless Micro-Mesh",
+            "Dishwasher Safe": "Yes"
+          }
+        },
+        {
+          "id": "prod_012",
+          "brand": "KeyCraft",
+          "sku": "TC-EL-012",
+          "title": "GlidePro Ergonomic Wireless Mouse",
+          "description": "Precision multi-device wireless mouse with silent tactile clicks, sculpted thumb rest, adjustable 4000 DPI sensor, and 90-day rechargeable battery.",
+          "price": 1299,
+          "originalPrice": 1799,
+          "rating": 4.8,
+          "reviewCount": 312,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_002_3.webp",
+          "images": [
+            "assets/images/products/prod_002_3.webp"
+          ],
+          "inStock": true,
+          "badge": "Top Rated",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Connect up to 3 devices (2x Bluetooth + 2.4GHz)",
+            "Whisper-quiet switches for office & study",
+            "Adjustable DPI: 800 / 1600 / 2400 / 4000",
+            "USB-C quick charge gives 1 week use in 5 mins"
+          ],
+          "specifications": {
+            "Sensor": "High-Precision Optical (4000 DPI)",
+            "Buttons": "6 Programmable Buttons",
+            "Weight": "98 g",
+            "Compatibility": "Windows, macOS, Linux, iPadOS"
+          }
+        },
+        {
+          "id": "prod_022",
+          "title": "UltraBook Aluminum Laptop Stand",
+          "description": "Precision CNC-machined aluminum riser lifts your screen to ergonomic eye level while improving airflow and desk space.",
+          "price": 1299,
+          "originalPrice": 2199,
+          "rating": 4.8,
+          "reviewCount": 334,
+          "categoryId": "laptops",
+          "imageUrl": "assets/images/categories/laptops.webp",
+          "images": [
+            "assets/images/categories/laptops.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "brand": "DeskZen",
+          "sku": "TC-LAP-022",
+          "highlights": [
+            "Supports 10 to 17-inch laptops",
+            "Anti-slip silicone pads",
+            "Cable management cutout"
+          ],
+          "specifications": {
+            "Material": "Anodized Aluminum",
+            "Max Load": "6 kg",
+            "Finish": "Space Silver"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        }
+      ]
+    },
+    "W6": {
+      "position": "W6",
+      "title": "Explore More Categories",
+      "description": "Tech, gaming, home & everyday essentials",
+      "widgetType": "category",
+      "items": [
+        {
+          "id": "toys",
+          "name": "Toys & Games",
+          "icon": "toys",
+          "imageUrl": "assets/images/categories/toys.webp"
+        },
+        {
+          "id": "pets",
+          "name": "Pet Supplies",
+          "icon": "pets",
+          "imageUrl": "assets/images/categories/pets.webp"
+        },
+        {
+          "id": "laptops",
+          "name": "Laptops",
+          "icon": "laptop_mac",
+          "imageUrl": "assets/images/categories/laptops.webp"
+        },
+        {
+          "id": "mobiles",
+          "name": "Mobiles",
+          "icon": "smartphone",
+          "imageUrl": "assets/images/categories/mobiles.webp"
+        },
+        {
+          "id": "audio",
+          "name": "Audio",
+          "icon": "headphones",
+          "imageUrl": "assets/images/categories/audio.webp"
+        },
+        {
+          "id": "watches",
+          "name": "Watches",
+          "icon": "watch",
+          "imageUrl": "assets/images/categories/watches.webp"
+        },
+        {
+          "id": "footwear",
+          "name": "Footwear",
+          "icon": "directions_run",
+          "imageUrl": "assets/images/categories/footwear.webp"
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "icon": "kitchen",
+          "imageUrl": "assets/images/categories/kitchen.webp"
+        },
+        {
+          "id": "furniture",
+          "name": "Furniture",
+          "icon": "weekend",
+          "imageUrl": "assets/images/categories/furniture.webp"
+        },
+        {
+          "id": "gaming",
+          "name": "Gaming",
+          "icon": "sports_esports",
+          "imageUrl": "assets/images/categories/gaming.webp"
+        }
+      ]
+    },
+    "W7": {
+      "position": "W7",
+      "title": "Top Rated Electronics",
+      "description": "Highly rated gadgets and accessories",
+      "widgetType": "product",
+      "items": [
+        {
+          "id": "prod_014",
+          "brand": "NovaTech",
+          "sku": "TC-EL-014",
+          "title": "NovaPad Air 11\" 128GB Wi-Fi Tablet",
+          "description": "Ultra-slim aluminum tablet with a vivid 2K 90Hz display, quad Dolby Atmos speakers, all-day 8000mAh battery, and stylus support for work and play.",
+          "price": 24999,
+          "originalPrice": 29999,
+          "rating": 4.9,
+          "reviewCount": 186,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/categories/laptops.webp",
+          "images": [
+            "assets/images/categories/laptops.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Service Center Replacement",
+          "highlights": [
+            "11-inch 2K IPS display with 90Hz refresh rate",
+            "Quad stereo speakers tuned for Dolby Atmos",
+            "8000mAh battery with 33W fast USB-C charging",
+            "Slim 6.9mm anodized aluminum unibody"
+          ],
+          "specifications": {
+            "Display": "11\" 2K (2000 x 1200) 90Hz",
+            "Memory / Storage": "8GB RAM / 128GB Storage",
+            "Battery": "8000 mAh",
+            "Connectivity": "Wi-Fi 6, Bluetooth 5.3, USB-C"
+          }
+        },
+        {
+          "id": "prod_001",
+          "brand": "SonicPulse",
+          "sku": "TC-EL-001",
+          "title": "Wireless Noise-Cancelling Headphones",
+          "description": "Studio-grade active noise cancellation with 40-hour battery life, plush memory-foam ear cushions, and multipoint Bluetooth 5.3 connectivity.",
+          "price": 4999,
+          "originalPrice": 6999,
+          "rating": 4.8,
+          "reviewCount": 342,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_001_1.webp",
+          "images": [
+            "assets/images/products/prod_001_1.webp",
+            "assets/images/products/prod_001_2.webp",
+            "assets/images/products/prod_001_3.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Hybrid Active Noise Cancellation up to 42dB",
+            "40 hours playback with fast USB-C charging",
+            "Multipoint Bluetooth 5.3 for dual-device pairing",
+            "Memory-foam ear cups for all-day comfort"
+          ],
+          "specifications": {
+            "Driver Size": "40mm Dynamic",
+            "Bluetooth": "v5.3 (10m range)",
+            "Battery Life": "40 Hours",
+            "Weight": "254 g",
+            "In the Box": "Headphones, USB-C Cable, Audio Cable, Pouch"
+          }
+        },
+        {
+          "id": "prod_012",
+          "brand": "KeyCraft",
+          "sku": "TC-EL-012",
+          "title": "GlidePro Ergonomic Wireless Mouse",
+          "description": "Precision multi-device wireless mouse with silent tactile clicks, sculpted thumb rest, adjustable 4000 DPI sensor, and 90-day rechargeable battery.",
+          "price": 1299,
+          "originalPrice": 1799,
+          "rating": 4.8,
+          "reviewCount": 312,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_002_3.webp",
+          "images": [
+            "assets/images/products/prod_002_3.webp"
+          ],
+          "inStock": true,
+          "badge": "Top Rated",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Connect up to 3 devices (2x Bluetooth + 2.4GHz)",
+            "Whisper-quiet switches for office & study",
+            "Adjustable DPI: 800 / 1600 / 2400 / 4000",
+            "USB-C quick charge gives 1 week use in 5 mins"
+          ],
+          "specifications": {
+            "Sensor": "High-Precision Optical (4000 DPI)",
+            "Buttons": "6 Programmable Buttons",
+            "Weight": "98 g",
+            "Compatibility": "Windows, macOS, Linux, iPadOS"
+          }
+        },
+        {
+          "id": "prod_022",
+          "title": "UltraBook Aluminum Laptop Stand",
+          "description": "Precision CNC-machined aluminum riser lifts your screen to ergonomic eye level while improving airflow and desk space.",
+          "price": 1299,
+          "originalPrice": 2199,
+          "rating": 4.8,
+          "reviewCount": 334,
+          "categoryId": "laptops",
+          "imageUrl": "assets/images/categories/laptops.webp",
+          "images": [
+            "assets/images/categories/laptops.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "brand": "DeskZen",
+          "sku": "TC-LAP-022",
+          "highlights": [
+            "Supports 10 to 17-inch laptops",
+            "Anti-slip silicone pads",
+            "Cable management cutout"
+          ],
+          "specifications": {
+            "Material": "Anodized Aluminum",
+            "Max Load": "6 kg",
+            "Finish": "Space Silver"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_002",
+          "brand": "KeyCraft",
+          "sku": "TC-EL-002",
+          "title": "Minimalist Mechanical Keyboard",
+          "description": "Compact 75% wireless mechanical keyboard with hot-swappable tactile switches, aluminum frame, and PBT keycaps for effortless typing.",
+          "price": 3499,
+          "originalPrice": 4499,
+          "rating": 4.7,
+          "reviewCount": 189,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_002_1.webp",
+          "images": [
+            "assets/images/products/prod_002_1.webp",
+            "assets/images/products/prod_002_3.webp"
+          ],
+          "inStock": true,
+          "badge": "20% Off",
+          "warranty": "1 Year Manufacturer Warranty",
+          "deliveryInfo": "Free Delivery in 2-3 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "75% compact layout with aluminum top frame",
+            "Hot-swappable tactile mechanical switches",
+            "Tri-mode connectivity: Bluetooth, 2.4GHz & USB-C",
+            "Double-shot PBT keycaps with white backlight"
+          ],
+          "specifications": {
+            "Layout": "84 Keys (75%)",
+            "Switch Type": "Tactile Brown (Hot-Swappable)",
+            "Compatibility": "Windows, macOS, Linux, iOS, Android",
+            "Battery": "4000 mAh Rechargeable"
+          }
+        },
+        {
+          "id": "prod_010",
+          "brand": "SonicPulse",
+          "sku": "TC-EL-010",
+          "title": "AeroPods Pro ANC True Wireless Earbuds",
+          "description": "Lightweight in-ear TWS earbuds featuring adaptive noise cancellation, quad-mic ENC calling, low-latency gaming mode, and wireless charging case.",
+          "price": 2999,
+          "originalPrice": 4299,
+          "rating": 4.7,
+          "reviewCount": 534,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/products/prod_001_2.webp",
+          "images": [
+            "assets/images/products/prod_001_2.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Active Noise Cancellation up to 35dB",
+            "32 hours total playback with charging case",
+            "Quad-mic AI environmental noise reduction for calls",
+            "IPX5 sweat-resistant & Qi wireless charging"
+          ],
+          "specifications": {
+            "Driver Size": "11mm Titanium-Coated",
+            "Playback Time": "7 Hrs (32 Hrs with case)",
+            "Water Resistance": "IPX5",
+            "Latency": "45ms Low-Latency Mode"
+          }
+        },
+        {
+          "id": "prod_023",
+          "title": "Wireless Pro Gaming Controller",
+          "description": "Dual-vibration ergonomic controller with low-latency Bluetooth 5.2, Hall-effect thumbsticks, and 20-hour battery life.",
+          "price": 2799,
+          "originalPrice": 4499,
+          "rating": 4.7,
+          "reviewCount": 288,
+          "categoryId": "gaming",
+          "imageUrl": "assets/images/categories/gaming.webp",
+          "images": [
+            "assets/images/categories/gaming.webp"
+          ],
+          "inStock": true,
+          "badge": "Hot Deal",
+          "brand": "PulsePlay",
+          "sku": "TC-GAM-023",
+          "highlights": [
+            "Multi-platform PC & Android",
+            "Hall-effect drift-free sticks",
+            "USB-C fast charging"
+          ],
+          "specifications": {
+            "Connectivity": "Bluetooth 5.2 / USB-C",
+            "Battery": "20 hrs",
+            "Weight": "240 g"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_009",
+          "brand": "SonicPulse",
+          "sku": "TC-EL-009",
+          "title": "BassBoom Portable Bluetooth Speaker",
+          "description": "Compact 20W wireless speaker with 360-degree stereo sound, deep passive bass radiators, IPX7 waterproofing, and 18-hour battery life.",
+          "price": 2499,
+          "originalPrice": 3499,
+          "rating": 4.6,
+          "reviewCount": 218,
+          "categoryId": "electronics",
+          "imageUrl": "assets/images/categories/audio.webp",
+          "images": [
+            "assets/images/categories/audio.webp"
+          ],
+          "inStock": true,
+          "badge": "Trending",
+          "warranty": "1 Year Brand Warranty",
+          "deliveryInfo": "Free Delivery by Tomorrow",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "20W RMS output with dual bass radiators",
+            "IPX7 waterproof & dust-resistant fabric body",
+            "Up to 18 hours playback on a single charge",
+            "Stereo pairing support with Bluetooth 5.3"
+          ],
+          "specifications": {
+            "Output Power": "20W RMS",
+            "Bluetooth": "v5.3 (15m range)",
+            "Water Resistance": "IPX7",
+            "Battery Life": "18 Hours",
+            "Charging Port": "USB-C Fast Charge"
+          }
+        }
+      ]
+    },
+    "W8": {
+      "position": "W8",
+      "title": "Style & Everyday Essentials",
+      "description": "Curated fashion, fitness & home favorites",
+      "widgetType": "product_grid",
+      "items": [
+        {
+          "id": "prod_019",
+          "title": "Insulated Stainless Steel Bottle 1L",
+          "description": "Double-wall vacuum insulated flask keeps drinks ice-cold for 24 hours or piping hot for 12 hours without condensation.",
+          "price": 699,
+          "originalPrice": 1199,
+          "rating": 4.7,
+          "reviewCount": 642,
+          "categoryId": "kitchen",
+          "imageUrl": "assets/images/categories/kitchen.webp",
+          "images": [
+            "assets/images/categories/kitchen.webp"
+          ],
+          "inStock": true,
+          "badge": "42% Off",
+          "brand": "HydroPeak",
+          "sku": "TC-KIT-019",
+          "highlights": [
+            "Food-grade 18/8 stainless steel",
+            "BPA-free leakproof cap",
+            "Powder-coated matte finish"
+          ],
+          "specifications": {
+            "Capacity": "1000 ml",
+            "Cold Retention": "24 hrs",
+            "Hot Retention": "12 hrs"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_018",
+          "title": "Urban Travel Canvas Backpack",
+          "description": "Water-resistant 24L everyday backpack with padded 15.6-inch laptop sleeve, quick-access pockets, and luggage strap.",
+          "price": 1799,
+          "originalPrice": 2899,
+          "rating": 4.8,
+          "reviewCount": 519,
+          "categoryId": "accessories",
+          "imageUrl": "assets/images/categories/fashion.webp",
+          "images": [
+            "assets/images/categories/fashion.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "brand": "NomadPack",
+          "sku": "TC-ACC-018",
+          "highlights": [
+            "Fits up to 15.6-inch laptops",
+            "Water-resistant coated canvas",
+            "Breathable ergonomic back panel"
+          ],
+          "specifications": {
+            "Capacity": "24 Liters",
+            "Material": "Waxed Canvas",
+            "Weight": "780 g"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_021",
+          "title": "AirLite Knit Training Shoes",
+          "description": "Ultra-breathable engineered mesh upper with responsive foam cushioning built for running, gym workouts, and daily steps.",
+          "price": 2199,
+          "originalPrice": 3699,
+          "rating": 4.6,
+          "reviewCount": 471,
+          "categoryId": "footwear",
+          "imageUrl": "assets/images/categories/footwear.webp",
+          "images": [
+            "assets/images/categories/footwear.webp"
+          ],
+          "inStock": true,
+          "badge": "Trending",
+          "brand": "StrideX",
+          "sku": "TC-FTW-021",
+          "highlights": [
+            "Featherweight knit upper",
+            "Shock-absorbing EVA sole",
+            "Slip-resistant rubber tread"
+          ],
+          "specifications": {
+            "Upper": "Mesh Knit",
+            "Sole": "EVA + Rubber",
+            "Closure": "Lace-Up"
+          },
+          "warranty": "6 Months Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_016",
+          "title": "Minimalist Analog Leather Watch",
+          "description": "Timeless brushed steel dial paired with a supple tan genuine leather strap for office and weekend wear.",
+          "price": 2499,
+          "originalPrice": 3999,
+          "rating": 4.7,
+          "reviewCount": 428,
+          "categoryId": "watches",
+          "imageUrl": "assets/images/categories/watches.webp",
+          "images": [
+            "assets/images/categories/watches.webp"
+          ],
+          "inStock": true,
+          "badge": "Best Seller",
+          "brand": "ChronoCraft",
+          "sku": "TC-WAT-016",
+          "highlights": [
+            "Japanese quartz movement",
+            "5 ATM water resistant",
+            "Scratch-resistant mineral glass"
+          ],
+          "specifications": {
+            "Dial Size": "40 mm",
+            "Strap": "Genuine Leather",
+            "Movement": "Quartz"
+          },
+          "warranty": "2 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_004",
+          "brand": "PureThread",
+          "sku": "TC-FA-004",
+          "title": "Organic Cotton Everyday Hoodie",
+          "description": "Heavyweight 400gsm brushed organic cotton fleece with a relaxed tailored fit and double-lined hood for year-round comfort.",
+          "price": 1499,
+          "originalPrice": 1999,
+          "rating": 4.9,
+          "reviewCount": 412,
+          "categoryId": "fashion",
+          "imageUrl": "assets/images/products/prod_004_1.webp",
+          "images": [
+            "assets/images/products/prod_004_1.webp",
+            "assets/images/products/prod_004_2.webp",
+            "assets/images/products/prod_004_3.webp"
+          ],
+          "inStock": true,
+          "badge": "Top Rated",
+          "warranty": "Quality Assured",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "10 Days Easy Return & Exchange",
+          "highlights": [
+            "100% GOTS-certified brushed organic cotton",
+            "400gsm heavyweight warmth with breathable feel",
+            "Pre-shrunk fabric with reinforced ribbed cuffs",
+            "Front kangaroo pocket with hidden phone sleeve"
+          ],
+          "specifications": {
+            "Fabric": "100% Organic Cotton Fleece (400gsm)",
+            "Fit": "Relaxed Regular Fit",
+            "Care": "Machine Wash Cold",
+            "Origin": "Made in India"
+          }
+        },
+        {
+          "id": "prod_020",
+          "title": "Botanical Glow Skincare Serum",
+          "description": "Lightweight Vitamin C and Hyaluronic Acid facial serum designed to brighten dull skin and lock in daily hydration.",
+          "price": 749,
+          "originalPrice": 1299,
+          "rating": 4.5,
+          "reviewCount": 389,
+          "categoryId": "beauty",
+          "imageUrl": "assets/images/categories/beauty.webp",
+          "images": [
+            "assets/images/categories/beauty.webp"
+          ],
+          "inStock": true,
+          "badge": "New",
+          "brand": "LumaCare",
+          "sku": "TC-BTY-020",
+          "highlights": [
+            "10% stabilized Vitamin C",
+            "Dermatologically tested",
+            "Fragrance and paraben free"
+          ],
+          "specifications": {
+            "Volume": "30 ml",
+            "Skin Type": "All Skin Types",
+            "Form": "Dropper Serum"
+          },
+          "warranty": "No Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_015",
+          "title": "Polarized Aviator Sunglasses",
+          "description": "Lightweight metal-frame sunglasses with UV400 polarized lenses for sharp outdoor clarity and all-day comfort.",
+          "price": 1199,
+          "originalPrice": 1999,
+          "rating": 4.6,
+          "reviewCount": 312,
+          "categoryId": "accessories",
+          "imageUrl": "assets/images/categories/accessories.webp",
+          "images": [
+            "assets/images/categories/accessories.webp"
+          ],
+          "inStock": true,
+          "badge": "40% Off",
+          "brand": "Solara",
+          "sku": "TC-ACC-015",
+          "highlights": [
+            "UV400 Polarized lenses",
+            "Ultra-light titanium-alloy frame",
+            "Soft microfibre pouch included"
+          ],
+          "specifications": {
+            "Lens Material": "Polycarbonate",
+            "Frame": "Gunmetal Alloy",
+            "Protection": "100% UVA/UVB"
+          },
+          "warranty": "1 Year Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Replacement"
+        },
+        {
+          "id": "prod_007",
+          "brand": "BrewCraft",
+          "sku": "TC-HM-007",
+          "title": "Pour-Over Glass Coffee Maker",
+          "description": "Borosilicate glass carafe with a precision stainless-steel micro-filter for clean, aromatic coffee without paper waste.",
+          "price": 1299,
+          "originalPrice": 1699,
+          "rating": 4.8,
+          "reviewCount": 276,
+          "categoryId": "home",
+          "imageUrl": "assets/images/categories/kitchen.webp",
+          "images": [
+            "assets/images/categories/kitchen.webp"
+          ],
+          "inStock": true,
+          "badge": "Popular",
+          "warranty": "6 Months Warranty",
+          "deliveryInfo": "Free Delivery in 2-4 days",
+          "returnPolicy": "7 Days Easy Replacement",
+          "highlights": [
+            "Heat-resistant borosilicate glass carafe (600ml)",
+            "Reusable dual-layer stainless-steel mesh filter",
+            "Cool-touch silicone collar for safe pouring",
+            "Dishwasher safe and zero paper filter waste"
+          ],
+          "specifications": {
+            "Capacity": "600 ml (4 Cups)",
+            "Material": "Borosilicate Glass + 304 Steel",
+            "Filter": "Reusable Stainless Micro-Mesh",
+            "Dishwasher Safe": "Yes"
+          }
+        }
+      ]
+    }
+  }
 }

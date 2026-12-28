@@ -10,8 +10,12 @@ import 'package:trustcart/features/catalog/presentation/pages/category_products_
 import 'package:trustcart/features/catalog/presentation/pages/product_detail_page.dart';
 import 'package:trustcart/features/catalog/presentation/providers/catalog_providers.dart';
 
-/// Auto-sliding full-image carousel where each curved banner card slides
-/// from left/right into the center with adjacent cards peeking on the sides.
+/// Responsive infinite-looping banner carousel.
+///
+/// Full curved banner cards slide smoothly off the left edge while the next
+/// curved card enters from the right edge. Because it loops infinitely via a
+/// virtual page offset, both edges are always populated with zero empty gap on
+/// initial load.
 class PromoBannerCarousel extends ConsumerStatefulWidget {
   const PromoBannerCarousel({
     super.key,
@@ -28,19 +32,28 @@ class PromoBannerCarousel extends ConsumerStatefulWidget {
 }
 
 class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
+  static const int _virtualLoopMultiplier = 1000;
+
   PageController? _pageController;
   Timer? _autoSlideTimer;
-  int _currentPage = 0;
+  int _currentIndex = 0;
   double _lastViewportFraction = 0;
 
+  int _initialVirtualPage(int total) {
+    if (total <= 1) return 0;
+    return total * (_virtualLoopMultiplier ~/ 2) + _currentIndex;
+  }
+
   void _ensureController(double viewportFraction) {
+    final total = widget.banners.length;
     if (_pageController != null && _lastViewportFraction == viewportFraction) {
       return;
     }
+    _currentIndex = total == 0 ? 0 : _currentIndex % total;
     _pageController?.dispose();
     _lastViewportFraction = viewportFraction;
     _pageController = PageController(
-      initialPage: _currentPage,
+      initialPage: _initialVirtualPage(total),
       viewportFraction: viewportFraction,
     );
   }
@@ -55,7 +68,7 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
   void didUpdateWidget(covariant PromoBannerCarousel oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.banners.length != widget.banners.length) {
-      _currentPage = 0;
+      _currentIndex = 0;
       _startAutoSlide();
     }
   }
@@ -69,26 +82,50 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
 
   void _startAutoSlide() {
     _autoSlideTimer?.cancel();
-    if (widget.banners.length <= 1) return;
+    final total = widget.banners.length;
+    if (total <= 1) return;
 
     _autoSlideTimer = Timer.periodic(widget.autoSlideInterval, (_) {
       final controller = _pageController;
       if (!mounted || controller == null || !controller.hasClients) return;
-      final nextPage = (_currentPage + 1) % widget.banners.length;
+
+      final currentPage = controller.page?.round() ?? controller.initialPage;
       controller.animateToPage(
-        nextPage,
-        duration: const Duration(milliseconds: 500),
+        currentPage + 1,
+        duration: const Duration(milliseconds: 520),
         curve: Curves.easeInOutCubic,
       );
     });
   }
 
-  void _goToPage(int index) {
+  void _stepPage(int delta) {
     final controller = _pageController;
-    if (controller == null || !controller.hasClients) return;
+    final total = widget.banners.length;
+    if (controller == null || !controller.hasClients || total <= 1) return;
+
+    final currentPage = controller.page?.round() ?? controller.initialPage;
     controller.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 400),
+      currentPage + delta,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeInOutCubic,
+    );
+    _startAutoSlide();
+  }
+
+  void _goToBanner(int targetIndex) {
+    final controller = _pageController;
+    final total = widget.banners.length;
+    if (controller == null || !controller.hasClients || total <= 1) return;
+
+    final currentPage = controller.page?.round() ?? controller.initialPage;
+    final currentMod = currentPage % total;
+    var delta = targetIndex - currentMod;
+    if (delta > total / 2) delta -= total;
+    if (delta < -total / 2) delta += total;
+
+    controller.animateToPage(
+      currentPage + delta,
+      duration: const Duration(milliseconds: 450),
       curve: Curves.easeInOutCubic,
     );
     _startAutoSlide();
@@ -151,7 +188,8 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.banners.isEmpty) return const SizedBox.shrink();
+    final total = widget.banners.length;
+    if (total == 0) return const SizedBox.shrink();
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -160,16 +198,30 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
         final isTablet =
             width >= Breakpoints.mobile && width < Breakpoints.tablet;
 
-        // Show 1 card + peek on mobile, ~1.5 on tablet, ~2 cards on desktop
-        // so each banner keeps its exact 2.2:1 aspect ratio at any screen size.
-        final viewportFraction = isDesktop
-            ? 0.46
+        // Infinite edge-to-edge carousel:
+        // - Single banner: full width with comfortable side padding.
+        // - Multiple banners: active curved card centered while previous and
+        //   next curved cards peek symmetrically from the left & right edges.
+        final viewportFraction = total <= 1
+            ? 1.0
+            : isDesktop
+            ? 0.45
             : isTablet
-            ? 0.62
+            ? 0.68
             : 0.90;
-        final cardWidth = (width * viewportFraction) - 12;
-        final height = (cardWidth / 2.2).clamp(130.0, 290.0);
+        final cardPadding = isDesktop || isTablet ? 8.0 : 6.0;
+        final cardWidth = (width * viewportFraction) - (cardPadding * 2);
+        final height = (cardWidth / 2.2).clamp(
+          isDesktop ? 190.0 : 148.0,
+          isDesktop
+              ? 280.0
+              : isTablet
+              ? 260.0
+              : 220.0,
+        );
+
         _ensureController(viewportFraction);
+        final enableLoop = total > 1;
 
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -180,48 +232,49 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
                 children: [
                   PageView.builder(
                     controller: _pageController,
-                    itemCount: widget.banners.length,
-                    onPageChanged: (index) {
-                      setState(() => _currentPage = index);
+                    itemCount: enableLoop ? null : total,
+                    onPageChanged: (virtualIndex) {
+                      final index = virtualIndex % total;
+                      if (index != _currentIndex) {
+                        setState(() => _currentIndex = index);
+                      }
                       _startAutoSlide();
                     },
-                    itemBuilder: (context, index) {
-                      final banner = widget.banners[index];
-                      return _CurvedBannerCard(
-                        banner: banner,
-                        onTap: () => _handleBannerTap(banner),
+                    itemBuilder: (context, virtualIndex) {
+                      final banner = widget.banners[virtualIndex % total];
+                      return Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: total <= 1
+                              ? horizontalPaddingForWidth(width)
+                              : cardPadding,
+                        ),
+                        child: _CurvedBannerCard(
+                          banner: banner,
+                          onTap: () => _handleBannerTap(banner),
+                        ),
                       );
                     },
                   ),
-                  if ((isTablet || isDesktop) && widget.banners.length > 1) ...[
+                  if ((isTablet || isDesktop) && total > 1) ...[
                     Positioned(
-                      left: 16,
+                      left: 14,
                       top: 0,
                       bottom: 0,
                       child: Center(
                         child: _CarouselNavButton(
                           icon: Icons.chevron_left_rounded,
-                          onPressed: () {
-                            final prev =
-                                (_currentPage - 1 + widget.banners.length) %
-                                widget.banners.length;
-                            _goToPage(prev);
-                          },
+                          onPressed: () => _stepPage(-1),
                         ),
                       ),
                     ),
                     Positioned(
-                      right: 16,
+                      right: 14,
                       top: 0,
                       bottom: 0,
                       child: Center(
                         child: _CarouselNavButton(
                           icon: Icons.chevron_right_rounded,
-                          onPressed: () {
-                            final next =
-                                (_currentPage + 1) % widget.banners.length;
-                            _goToPage(next);
-                          },
+                          onPressed: () => _stepPage(1),
                         ),
                       ),
                     ),
@@ -229,14 +282,14 @@ class _PromoBannerCarouselState extends ConsumerState<PromoBannerCarousel> {
                 ],
               ),
             ),
-            if (widget.banners.length > 1) ...[
-              const SizedBox(height: 10),
+            if (total > 1) ...[
+              const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(widget.banners.length, (index) {
-                  final isActive = index == _currentPage;
+                children: List.generate(total, (index) {
+                  final isActive = index == _currentIndex;
                   return GestureDetector(
-                    onTap: () => _goToPage(index),
+                    onTap: () => _goToBanner(index),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 250),
                       margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -268,47 +321,44 @@ class _CurvedBannerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: banner.imageUrl.isEmpty
-              ? Container(
-                  color: Theme.of(context).colorScheme.primary,
-                  child: const Center(
-                    child: Icon(
-                      Icons.local_offer_outlined,
-                      color: Colors.white,
-                      size: 48,
-                    ),
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: banner.imageUrl.isEmpty
+            ? Container(
+                color: Theme.of(context).colorScheme.primary,
+                child: const Center(
+                  child: Icon(
+                    Icons.local_offer_outlined,
+                    color: Colors.white,
+                    size: 48,
                   ),
-                )
-              : banner.isNetworkImage
-              ? Image.network(
-                  banner.imageUrl,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
-                  loadingBuilder: (_, child, progress) {
-                    if (progress == null) return child;
-                    return ShimmerBox(borderRadius: BorderRadius.circular(20));
-                  },
-                  errorBuilder: (_, _, _) => Container(
-                    color: Theme.of(context).colorScheme.primary
-                        .withValues(alpha: 0.1),
-                  ),
-                )
-              : Image.asset(
-                  banner.imageUrl,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
                 ),
-        ),
+              )
+            : banner.isNetworkImage
+            ? Image.network(
+                banner.imageUrl,
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+                loadingBuilder: (_, child, progress) {
+                  if (progress == null) return child;
+                  return ShimmerBox(borderRadius: BorderRadius.circular(20));
+                },
+                errorBuilder: (_, _, _) => Container(
+                  color: Theme.of(context).colorScheme.primary
+                      .withValues(alpha: 0.1),
+                ),
+              )
+            : Image.asset(
+                banner.imageUrl,
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+              ),
       ),
     );
   }
@@ -323,8 +373,9 @@ class _CarouselNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.black.withValues(alpha: 0.35),
+      color: Colors.black.withValues(alpha: 0.42),
       shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
       child: IconButton(
         onPressed: onPressed,
         icon: Icon(icon, color: Colors.white),
