@@ -259,6 +259,19 @@ class ProfilePage extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               const InteractiveFooterArtwork(),
+              if (ResponsiveLayout.isMobile(context)) ...[
+                const SizedBox(height: 12),
+                Center(
+                  child: Text(
+                    '© ${DateTime.now().year} ${ApiConstants.appName}. All rights reserved.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: Colors.grey.shade500,
+                      fontSize: 11.5,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 8),
             ],
           ),
