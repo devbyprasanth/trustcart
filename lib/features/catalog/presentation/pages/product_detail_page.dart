@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:trustcart/core/responsive/responsive_layout.dart';
 import 'package:trustcart/core/theme/app_theme.dart';
 import 'package:trustcart/core/utils/currency_formatter.dart';
+import 'package:trustcart/core/widgets/premium_badge.dart';
 import 'package:trustcart/features/cart/presentation/pages/cart_page.dart';
 import 'package:trustcart/features/cart/presentation/providers/cart_provider.dart';
 import 'package:trustcart/features/catalog/domain/entities/product.dart';
@@ -390,24 +391,7 @@ class _ProductDetailsBody extends StatelessWidget {
                     ),
                   ),
                   if (product.badge != null)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppTheme.accentAmber.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                      child: Text(
-                        product.badge!,
-                        style: const TextStyle(
-                          color: Color(0xFFB45309),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
+                    PremiumBadge(label: product.badge!),
                   if (product.sku.isNotEmpty)
                     Text(
                       'SKU: ${product.sku}',
@@ -530,25 +514,12 @@ class _ProductDetailsBody extends StatelessWidget {
                               color: AppTheme.textMuted,
                             ),
                           ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.green.shade700.withValues(
-                                alpha: 0.12,
-                              ),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              '${product.discountPercent}% OFF',
-                              style: TextStyle(
-                                color: Colors.green.shade700,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
+                          PremiumBadge(
+                            label: '${product.discountPercent}% OFF',
+                            colors: const [
+                              Color(0xFF065F46),
+                              Color(0xFF059669),
+                            ],
                           ),
                         ],
                       ],

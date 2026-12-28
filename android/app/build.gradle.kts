@@ -37,6 +37,11 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    // Workaround: newer Android lint calls JDK 21 List.removeLast() on JDK 17.
+    lint {
+        checkReleaseBuilds = false
+    }
 }
 
 kotlin {

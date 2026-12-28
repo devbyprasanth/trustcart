@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trustcart/core/utils/currency_formatter.dart';
+import 'package:trustcart/core/widgets/premium_badge.dart';
 import 'package:trustcart/features/catalog/domain/entities/product.dart';
 import 'package:trustcart/features/catalog/presentation/pages/product_detail_page.dart';
 import 'package:trustcart/features/catalog/presentation/widgets/product_image.dart';
@@ -39,25 +40,7 @@ class ProductCard extends StatelessWidget {
                     Positioned(
                       top: 8,
                       left: 8,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colorScheme.secondary,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          product.badge!,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            height: 1.1,
-                          ),
-                        ),
-                      ),
+                      child: PremiumBadge(label: product.badge!),
                     ),
                 ],
               ),

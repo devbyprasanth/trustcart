@@ -14,6 +14,7 @@ class CatalogRepositoryImpl implements CatalogRepository {
       banners: response.banners,
       categories: response.categories,
       products: response.products,
+      widgets: response.widgets,
     );
   }
 }

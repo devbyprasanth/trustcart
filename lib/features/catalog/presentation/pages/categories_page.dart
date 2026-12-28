@@ -48,8 +48,9 @@ class CategoriesPage extends ConsumerWidget {
         loading: () => const CategoriesGridSkeleton(),
         error: (error, _) => Center(child: Text(error.toString())),
         data: (catalog) {
-          final categories =
-              catalog.categories.where((c) => c.id != 'all').toList();
+          final categories = catalog.categories
+              .where((c) => c.id != 'all')
+              .toList();
 
           return Center(
             child: ConstrainedBox(
@@ -58,13 +59,14 @@ class CategoriesPage extends ConsumerWidget {
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final padding =
-                      horizontalPaddingForWidth(constraints.maxWidth);
+                  final padding = horizontalPaddingForWidth(
+                    constraints.maxWidth,
+                  );
                   final columns = constraints.maxWidth >= Breakpoints.tablet
                       ? 5
                       : constraints.maxWidth >= Breakpoints.mobile
-                          ? 4
-                          : 3;
+                      ? 4
+                      : 3;
 
                   return RefreshIndicator(
                     color: colorScheme.primary,
@@ -73,99 +75,122 @@ class CategoriesPage extends ConsumerWidget {
                     child: GridView.builder(
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.all(padding),
-                    itemCount: categories.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns,
-                      mainAxisSpacing: 18,
-                      crossAxisSpacing: 14,
-                      childAspectRatio: 0.82,
-                    ),
-                    itemBuilder: (context, index) {
-                      final category = categories[index];
-                      final isSelected = category.id == selectedCategory;
+                      itemCount: categories.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: columns,
+                        mainAxisSpacing: 16,
+                        crossAxisSpacing: 14,
+                        childAspectRatio: columns <= 3 ? 0.76 : 0.82,
+                      ),
+                      itemBuilder: (context, index) {
+                        final category = categories[index];
+                        final isSelected = category.id == selectedCategory;
 
-                      return InkWell(
-                        borderRadius: BorderRadius.circular(16),
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  CategoryProductsPage(category: category),
-                            ),
-                          );
-                        },
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: AspectRatio(
-                                aspectRatio: 1,
-                                child: Container(
-                                  decoration: isSelected
-                                      ? BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: colorScheme.primary,
-                                            width: 2.5,
-                                          ),
-                                        )
-                                      : null,
-                                  child: ClipOval(
-                                    child: category.imageUrl.isNotEmpty
-                                        ? (category.isNetworkImage
-                                            ? Image.network(
-                                                category.imageUrl,
-                                                fit: BoxFit.cover,
-                                                width: double.infinity,
-                                                height: double.infinity,
-                                                loadingBuilder: (
-                                                  _,
-                                                  child,
-                                                  progress,
-                                                ) {
-                                                  if (progress == null) {
-                                                    return child;
-                                                  }
-                                                  return const ShimmerBox(
-                                                    shape: BoxShape.circle,
-                                                  );
-                                                },
-                                                errorBuilder: (_, _, _) =>
-                                                    _CategoryFallbackIcon(
-                                                  icon: _iconForName(
-                                                    category.icon,
-                                                  ),
-                                                ),
-                                              )
-                                            : Image.asset(
-                                                category.imageUrl,
-                                                fit: BoxFit.cover,
-                                                width: double.infinity,
-                                                height: double.infinity,
-                                              ))
-                                        : _CategoryFallbackIcon(
-                                            icon: _iconForName(category.icon),
-                                          ),
-                                  ),
+                        return Material(
+                          color: Colors.transparent,
+                          borderRadius: BorderRadius.circular(18),
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(18),
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) =>
+                                      CategoryProductsPage(category: category),
                                 ),
+                              );
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Column(
+                                children: [
+                                  Expanded(
+                                    child: Center(
+                                      child: AspectRatio(
+                                        aspectRatio: 1,
+                                        child: Container(
+                                          foregroundDecoration: isSelected
+                                              ? BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                    color: colorScheme.primary,
+                                                    width: 2.5,
+                                                  ),
+                                                )
+                                              : null,
+                                          child: ClipOval(
+                                            child: category.imageUrl.isNotEmpty
+                                                ? (category.isNetworkImage
+                                                      ? Image.network(
+                                                          category.imageUrl,
+                                                          fit: BoxFit.cover,
+                                                          width:
+                                                              double.infinity,
+                                                          height:
+                                                              double.infinity,
+                                                          loadingBuilder:
+                                                              (
+                                                                _,
+                                                                child,
+                                                                progress,
+                                                              ) {
+                                                                if (progress ==
+                                                                    null) {
+                                                                  return child;
+                                                                }
+                                                                return const ShimmerBox(
+                                                                  shape: BoxShape
+                                                                      .circle,
+                                                                );
+                                                              },
+                                                          errorBuilder: (_, _, _) =>
+                                                              _CategoryFallbackIcon(
+                                                                icon:
+                                                                    _iconForName(
+                                                                      category
+                                                                          .icon,
+                                                                    ),
+                                                              ),
+                                                        )
+                                                      : Image.asset(
+                                                          category.imageUrl,
+                                                          fit: BoxFit.cover,
+                                                          width:
+                                                              double.infinity,
+                                                          height:
+                                                              double.infinity,
+                                                        ))
+                                                : _CategoryFallbackIcon(
+                                                    icon: _iconForName(
+                                                      category.icon,
+                                                    ),
+                                                  ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    category.name,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      fontWeight: isSelected
+                                          ? FontWeight.w700
+                                          : FontWeight.w600,
+                                      color: isSelected
+                                          ? colorScheme.primary
+                                          : null,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              category.name,
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                fontWeight: isSelected
-                                    ? FontWeight.w700
-                                    : FontWeight.w600,
-                                color: isSelected ? colorScheme.primary : null,
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
+                          ),
+                        );
+                      },
                     ),
                   );
                 },
@@ -191,13 +216,7 @@ class _CategoryFallbackIcon extends StatelessWidget {
         shape: BoxShape.circle,
         color: colorScheme.primary.withValues(alpha: 0.08),
       ),
-      child: Center(
-        child: Icon(
-          icon,
-          size: 32,
-          color: colorScheme.primary,
-        ),
-      ),
+      child: Center(child: Icon(icon, size: 32, color: colorScheme.primary)),
     );
   }
 }
