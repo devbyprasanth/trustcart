@@ -46,7 +46,6 @@ Go to `https://github.com/devbyprasanth/trustcart/settings/actions`:
 Commit and push these files to `main`:
 - `.github/workflows/deploy.yml`
 - `.github/workflows/android-build.yml`
-- `web/_redirects`
 - `web/_headers`
 - `DEPLOYMENT.md`
 
