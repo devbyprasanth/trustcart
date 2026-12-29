@@ -2,7 +2,7 @@
 
 A modern, responsive **E-Commerce application** built with **Flutter** (Android, iOS & Web) using **Feature-First Clean Architecture**, **Riverpod** state management, **Dynamic Server-Driven Home Widgets**, **Firebase Authentication**, **Razorpay Checkout**, and **automated GitHub Actions CI/CD** deploying to **Cloudflare Pages** and **GitHub Releases**.
 
-> **Live Web App:** [trustcart-1hf.pages.dev](https://trustcart-1hf.pages.dev)  
+> **Live Web App:** [trustcart-store.pages.dev](https://trustcart-store.pages.dev)  
 > **Latest Android APK (Direct Download):** [Download `app-release.apk`](https://github.com/devbyprasanth/trustcart/releases/download/latest/app-release.apk)  
 > **Repository:** [github.com/devbyprasanth/trustcart](https://github.com/devbyprasanth/trustcart)
 
@@ -92,7 +92,7 @@ Both workflows live in [`.github/workflows/`](.github/workflows/) and trigger au
 
 | Workflow | File | What It Does |
 | --- | --- | --- |
-| **Web Deploy** | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Runs `flutter pub get` → `flutter analyze` → `flutter build web --release` → deploys to **Cloudflare Pages** (`--project-name=trustcart`) |
+| **Web Deploy** | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Runs `flutter pub get` → `flutter analyze` → `flutter build web --release` → deploys to **Cloudflare Pages** (`--project-name=trustcart-store`) |
 | **Android APK Release** | [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml) | Sets up Java 17 & Flutter → runs `flutter analyze` → `flutter build apk --release` → updates the rolling **`latest` GitHub Release** |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the complete one-time Cloudflare & GitHub Secrets setup guide.
