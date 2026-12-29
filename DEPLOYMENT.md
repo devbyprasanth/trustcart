@@ -2,7 +2,7 @@
 
 TrustCart uses the same two-workflow CI/CD setup as `prasanth-portfolio`:
 
-- [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) — Analyze, Build Web & Deploy to **Cloudflare Pages** (`--project-name=trustcart`)
+- [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) — Analyze, Build Web & Deploy to **Cloudflare Pages** (`--project-name=trustcart-store`)
 - [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml) — Analyze, Build Release APK & Publish to the rolling **`latest`** GitHub Release
 
 ---
@@ -19,11 +19,11 @@ https://github.com/devbyprasanth/trustcart/releases/download/latest/app-release.
 
 ## Complete One-Time Automatic Setup Steps
 
-### 1. Create the Cloudflare Pages project (`trustcart`)
+### 1. Create the Cloudflare Pages project (`trustcart-store`)
 1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/) -> **Workers & Pages** -> **Create**.
 2. Choose **Pages** -> **Upload assets** (Direct Upload).
-3. Set the project name to **`trustcart`** (matches `--project-name=trustcart` in `deploy.yml`).
-4. Note your live URL will be: `https://trustcart.pages.dev`
+3. Set the project name to **`trustcart-store`** (matches `--project-name=trustcart-store` in `deploy.yml`).
+4. Note your live URL will be: `https://trustcart-store.pages.dev`
 
 ### 2. Get Cloudflare API Token & Account ID
 1. **Account ID**: Visible on the Cloudflare Dashboard right sidebar (or in the URL after `dash.cloudflare.com/`).
@@ -51,5 +51,5 @@ Commit and push these files to `main`:
 
 Both workflows will run automatically!
 - Check status at: `https://github.com/devbyprasanth/trustcart/actions`
-- Web live at: `https://trustcart.pages.dev`
+- Web live at: `https://trustcart-store.pages.dev`
 - Latest APK always at: `https://github.com/devbyprasanth/trustcart/releases/download/latest/app-release.apk`
